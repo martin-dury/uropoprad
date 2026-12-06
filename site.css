@@ -103,7 +103,9 @@ h1, h2, h3 { font-optical-sizing: auto; }
 .hero-field.has-dots::before { background-image: var(--grain); background-size: 160px 160px; }
 .hero__dots { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; padding-block: clamp(var(--space-2xl), 12vh, 8rem); }
-.hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
+.hero__text { position: relative; display: grid; gap: var(--space-lg); justify-items: start; }
+/* Za textom sa bodky mäkko stratia, aby text nesplýval s pozadím */
+.hero__text::before { content: ""; position: absolute; inset: -3rem -4rem; z-index: -1; background: radial-gradient(closest-side, var(--color-paper) 72%, color-mix(in oklab, var(--color-paper) 0%, transparent)); pointer-events: none; }
 .hero h1 { max-width: 14ch; font-size: clamp(2.75rem, 3.8vw + 1rem, 4.75rem); line-height: 1.1; }
 .hero .lead { color: var(--color-ink-2); max-width: 34ch; }
 .status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm); border: 1px solid var(--color-ink); background: var(--color-paper-hi); color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; }
