@@ -205,8 +205,17 @@ html:not(.js) .panel { margin-bottom: var(--space-lg); }
 .infobox svg { width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--color-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .infobox b { font-weight: 600; }
 .infobox p { margin: var(--space-3xs) 0 0; font-size: var(--text-sm); color: var(--color-ink-2); }
-.insurers { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
-.insurers img { height: 36px; width: auto; filter: grayscale(1) contrast(1.1); opacity: 0.85; }
+/* Zmluvné poisťovne: na konci stránky, na PC sivé a farebné pri prejdení myšou, na dotykových zariadeniach farebné */
+.insurers-sec { text-align: center; border-top: 1px solid var(--color-rule); }
+.insurers-sec h2 { max-width: none; margin-inline: auto; font-size: var(--text-2xl); }
+.insurers-sec .lead { margin: var(--space-sm) auto 0; max-width: 52ch; color: var(--color-ink-2); }
+.insurers { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-xl) var(--space-3xl); }
+.insurers img { display: block; height: 48px; width: auto; transition: filter var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out); }
+@media (hover: hover) {
+  .insurers img { filter: grayscale(1); opacity: 0.7; }
+  .insurers li:hover img { filter: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .insurers img { transition: none; } }
 .form { display: grid; gap: var(--space-lg); padding: var(--space-xl); border: 1px solid var(--color-ink); background: var(--color-paper-hi); box-shadow: var(--shadow-block); }
 .row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); }
 .field { display: grid; gap: var(--space-xs); }
