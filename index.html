@@ -337,7 +337,7 @@
   hero.insertBefore(cv, hero.firstChild);
   hero.classList.add("has-dots");
 
-  var STEP = 24, R0 = 1.25, RADIUS = 108, PULL = 0.5;
+  var STEP = 24, R0 = 1.25, RADIUS = 108;
   var probe = document.createElement("span");
   probe.style.cssText = "position:absolute;visibility:hidden;color:var(--color-dot-hero)";
   hero.appendChild(probe);
@@ -357,7 +357,7 @@
     SHADES.push("rgba(" + Math.round(m(C0[0], C1[0])) + "," + Math.round(m(C0[1], C1[1])) + "," + Math.round(m(C0[2], C1[2])) + "," + m(C0[3], C1[3]).toFixed(3) + ")");
   }
   var HEAT_IN = 0.05, HEAT_OUT = 0.03;   // ako pomaly sa bodka zafarbuje / vracia do sivej
-  var ORANGE = 1.33, ORANGE_SIZE = 0.06; // sila oranžovej (1 = pôvodná) a zväčšenie zafarbenej bodky
+  var ORANGE = 1.6, ORANGE_SIZE = 0.2;   // sila oranžovej a o koľko je plne oranžová bodka väčšia (0.2 = o 20 %)
 
   var W = 0, H = 0, dpr = 1, dots = [], raf = 0;
   var mx = -1e4, my = -1e4, active = false, glow = 0;
@@ -404,18 +404,14 @@
     glow += ((active ? 1 : 0) - glow) * 0.08;
     var moving = Math.abs((active ? 1 : 0) - glow) > 0.002;
     for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], tx = d.hx, ty = d.hy, ts = 1, th = 0;
+      var d = dots[i], th = 0;                      // bodky stoja na mieste, mení sa iba farba
       var dx = mx - d.hx, dy = my - d.hy, dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < RADIUS) {
-        var t = (1 - dist / RADIUS) * glow;        // 0 at rim, 1 at centre
-        var k = PULL * t * t * (3 - 2 * t);         // smooth pull toward the hole
-        tx += dx * k; ty += dy * k;
-        ts = 1 + 0.35 * Math.sin(t * Math.PI) - 0.9 * t * t * t; // swell on the slope, vanish at the bottom
+        var t = (1 - dist / RADIUS) * glow;        // 0 na okraji, 1 pod kurzorom
         th = Math.min(1, t * 1.7 * ORANGE);         // okraj medzi sivou a oranžovou, bližšie ku kurzoru plne sýta
       }
-      d.x += (tx - d.x) * 0.14; d.y += (ty - d.y) * 0.14; d.s += (ts - d.s) * 0.14;
       d.h += (th - d.h) * (th > d.h ? HEAT_IN : HEAT_OUT);   // farba sa mení pomaly, nepreblikne
-      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05 || Math.abs(ts - d.s) > 0.005 || Math.abs(th - d.h) > 0.004) moving = true;
+      if (Math.abs(th - d.h) > 0.004) moving = true;
     }
     draw();
     if (moving) raf = requestAnimationFrame(tick);
