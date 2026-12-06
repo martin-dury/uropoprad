@@ -91,7 +91,7 @@
 <section class="section--s photo-band" aria-label="Poliklinika Adus">
   <div class="container">
     <figure class="photo crop" data-slot="budova" data-alt="Poliklinika Adus zvonku, vchod do budovy">
-      <img src="images/poliklinika-adus.webp" width="1202" height="1308" alt="Budova Polikliniky Adus v Poprade, vchod do polikliniky a lekárne" loading="lazy" style="object-position: 50% 74%">
+      <img src="images/poliklinika-adus.png" width="1202" height="1309" alt="Budova Polikliniky Adus v Poprade, vchod do polikliniky a lekárne" loading="lazy" style="object-position: 50% 74%">
     </figure>
   </div>
 </section>
@@ -357,6 +357,7 @@
     SHADES.push("rgba(" + Math.round(m(C0[0], C1[0])) + "," + Math.round(m(C0[1], C1[1])) + "," + Math.round(m(C0[2], C1[2])) + "," + m(C0[3], C1[3]).toFixed(3) + ")");
   }
   var HEAT_IN = 0.05, HEAT_OUT = 0.03;   // ako pomaly sa bodka zafarbuje / vracia do sivej
+  var ORANGE = 1.33, ORANGE_SIZE = 0.06; // sila oranžovej (1 = pôvodná) a zväčšenie zafarbenej bodky
 
   var W = 0, H = 0, dpr = 1, dots = [], raf = 0;
   var mx = -1e4, my = -1e4, active = false, glow = 0;
@@ -390,7 +391,7 @@
       ctx.fillStyle = SHADES[b];
       ctx.beginPath();
       for (var j = 0; j < list.length; j++) {
-        var q = list[j], r = R0 * q.s;
+        var q = list[j], r = R0 * q.s * (1 + ORANGE_SIZE * q.h);   // oranžová bodka je o kúsok väčšia
         ctx.moveTo(q.x + r, q.y);
         ctx.arc(q.x, q.y, r, 0, 6.2832);
       }
@@ -410,7 +411,7 @@
         var k = PULL * t * t * (3 - 2 * t);         // smooth pull toward the hole
         tx += dx * k; ty += dy * k;
         ts = 1 + 0.35 * Math.sin(t * Math.PI) - 0.9 * t * t * t; // swell on the slope, vanish at the bottom
-        th = Math.min(1, t * 1.7);                  // okraj medzi sivou a oranžovou, bližšie ku kurzoru plne sýta
+        th = Math.min(1, t * 1.7 * ORANGE);         // okraj medzi sivou a oranžovou, bližšie ku kurzoru plne sýta
       }
       d.x += (tx - d.x) * 0.14; d.y += (ty - d.y) * 0.14; d.s += (ts - d.s) * 0.14;
       d.h += (th - d.h) * (th > d.h ? HEAT_IN : HEAT_OUT);   // farba sa mení pomaly, nepreblikne
