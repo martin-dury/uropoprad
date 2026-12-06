@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261206f">
+<link rel="stylesheet" href="site.css?v=20261206g">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -78,8 +78,11 @@
           <li data-from="13:00" data-to="13:30"><time>13:00</time><span class="rail"></span><span class="txt"><b>Obedňajšia prestávka</b><small>13:00 až 13:30</small></span></li>
           <li data-from="13:30" data-to="14:30"><time>13:30</time><span class="rail"></span><span class="txt"><b>Administratíva</b><small>13:30 až 14:30</small></span></li>
         </ol>
+        <p class="sched__note">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+          <span><b>Akútne stavy</b> ošetrujeme počas celých ordinačných hodín, pomedzi objednaných pacientov.</span>
+        </p>
       </div>
-      <p class="sched__note">Akútne stavy ošetrujeme pomedzi objednaných pacientov.</p>
     </div>
   </div>
 </section>
@@ -690,6 +693,6 @@
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-<script src="tlacidla.js?v=20261206f" defer></script>
+<script src="tlacidla.js?v=20261206g" defer></script>
 </body>
 </html>
