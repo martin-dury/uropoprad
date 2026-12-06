@@ -116,7 +116,21 @@
     var closed = U.BOOK_DAYS.indexOf(dow) < 0 ? "Víkend, online objednávanie je zatvorené." : (A.isHoliday(day) ? "Štátny sviatok, online objednávanie je zatvorené." : "");
     var free = 0;
 
+    var lastGroup = null;
     var html = times.map(function (t) {
+      var row = rowHtml(t);
+      if (!row) return "";
+      // Oddeľovač pri zmene typu návštev (napr. od 12:00 iba výsledky)
+      var g = group(t), sep = "";
+      if (g && g.key !== lastGroup) { sep = '<li class="times__sep"><span>' + esc(g.label) + "</span><small>" + esc(g.from) + " až " + esc(g.to) + "</small></li>"; lastGroup = g.key; }
+      return sep + row;
+    }).join("");
+
+    $("daySum").textContent = closed || ("Objednaných " + appts.length + ", voľných " + free);
+    $("list").innerHTML = html ? '<ul class="times">' + html + "</ul>" : '<div class="empty">' + (closed || "Na tento deň nie sú žiadne termíny.") + "</div>";
+    if (openAt) { var f = $("f-name"); if (f) f.focus(); }
+
+    function rowHtml(t) {
       var a = byTime[t], past = (day + " " + t) < now, cls = past ? " is-past" : "";
       if (a) {
         return '<li class="' + cls + '"><time>' + esc(t) + '</time><div class="who-b"><b>' + esc(a.full_name) + '</b><span class="tag tag--visit">' + esc(a.reason) + "</span>" +
@@ -130,15 +144,21 @@
       if (br) return showFree ? '<li class="is-block' + cls + '"><time>' + esc(t) + '</time><div class="who-b">' + esc(br) + "</div><div></div></li>" : "";
       if (!past) free++;
       if (!showFree && openAt !== t) return "";
-      var row = '<li class="is-free' + cls + '"><time>' + esc(t) + '</time><div class="who-b">Voľné</div>' +
+      var vs = visitsAt(t), only = vs.length === 1 ? ", iba " + vs[0].name.toLowerCase() : "";
+      var row = '<li class="is-free' + cls + '"><time>' + esc(t) + '</time><div class="who-b">Voľné' + esc(only) + '</div>' +
         '<div class="btns">' + (past ? "" : '<button type="button" class="btn btn--sm" data-add="' + esc(t) + '" aria-expanded="' + (openAt === t) + '">Pridať pacienta</button>') + "</div>";
       if (openAt === t) row += formHtml(t);
       return row + "</li>";
-    }).join("");
+    }
+  }
 
-    $("daySum").textContent = closed || ("Objednaných " + appts.length + ", voľných " + free);
-    $("list").innerHTML = html ? '<ul class="times">' + html + "</ul>" : '<div class="empty">' + (closed || "Na tento deň nie sú žiadne termíny.") + "</div>";
-    if (openAt) { var f = $("f-name"); if (f) f.focus(); }
+  // Skupina termínov podľa typov návštev, ktoré sa v danom čase dajú objednať
+  function group(t) {
+    var vs = visitsAt(t);
+    if (!vs.length) return null;
+    var names = vs.map(function (v, i) { return i ? v.name.toLowerCase() : v.name; });
+    var from = vs.map(function (v) { return v.from; }).sort()[0], to = vs.map(function (v) { return v.to; }).sort().pop();
+    return { key: vs.map(function (v) { return v.id; }).join(","), label: (vs.length === 1 ? "Iba " + names[0].toLowerCase() : names.join(" a ")), from: from, to: to };
   }
 
   function formHtml(t) {
