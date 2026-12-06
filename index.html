@@ -341,7 +341,22 @@
   var probe = document.createElement("span");
   probe.style.cssText = "position:absolute;visibility:hidden;color:var(--color-dot-hero)";
   hero.appendChild(probe);
-  var color = getComputedStyle(probe).color; probe.remove();
+  var color = getComputedStyle(probe).color;
+  probe.style.color = "var(--color-accent)";
+  var accent = getComputedStyle(probe).color; probe.remove();
+  // farby ako RGBA čísla (prehliadač ich môže vrátiť aj v oklab), aby sa dali plynulo miešať
+  function rgba(c) {
+    var t = document.createElement("canvas"); t.width = t.height = 1;
+    var x = t.getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1);
+    var p = x.getImageData(0, 0, 1, 1).data; return [p[0], p[1], p[2], p[3] / 255];
+  }
+  var C0 = rgba(color), C1 = rgba(accent);
+  var LEVELS = 16, SHADES = [];   // 0 = sivá bodka ... 16 = plne sýta akcentová oranžová
+  for (var lv = 0; lv <= LEVELS; lv++) {
+    var f = lv / LEVELS, m = function (a, b) { return a + (b - a) * f; };
+    SHADES.push("rgba(" + Math.round(m(C0[0], C1[0])) + "," + Math.round(m(C0[1], C1[1])) + "," + Math.round(m(C0[2], C1[2])) + "," + m(C0[3], C1[3]).toFixed(3) + ")");
+  }
+  var HEAT_IN = 0.05, HEAT_OUT = 0.03;   // ako pomaly sa bodka zafarbuje / vracia do sivej
 
   var W = 0, H = 0, dpr = 1, dots = [], raf = 0;
   var mx = -1e4, my = -1e4, active = false, glow = 0;
@@ -356,21 +371,31 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     dots = [];
     for (var y = 1.2; y < H + STEP; y += STEP)
-      for (var x = 1.2; x < W + STEP; x += STEP) dots.push({ hx: x, hy: y, x: x, y: y, s: 1 });
+      for (var x = 1.2; x < W + STEP; x += STEP) dots.push({ hx: x, hy: y, x: x, y: y, s: 1, h: 0 });
     draw();
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = color;
-    ctx.beginPath();
+    // bodky sa kreslia po odtieňoch: jedna cesta na odtieň, aby to ostalo rýchle
+    var buckets = [];
     for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], r = R0 * d.s;
-      if (r < 0.15) continue;
-      ctx.moveTo(d.x + r, d.y);
-      ctx.arc(d.x, d.y, r, 0, 6.2832);
+      var d = dots[i];
+      if (R0 * d.s < 0.15) continue;
+      var lv = d.h > 0.004 ? Math.min(LEVELS, Math.round(d.h * LEVELS)) : 0;
+      (buckets[lv] || (buckets[lv] = [])).push(d);
     }
-    ctx.fill();
+    for (var b = 0; b <= LEVELS; b++) {
+      var list = buckets[b]; if (!list) continue;
+      ctx.fillStyle = SHADES[b];
+      ctx.beginPath();
+      for (var j = 0; j < list.length; j++) {
+        var q = list[j], r = R0 * q.s;
+        ctx.moveTo(q.x + r, q.y);
+        ctx.arc(q.x, q.y, r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
   }
 
   function tick() {
@@ -378,16 +403,18 @@
     glow += ((active ? 1 : 0) - glow) * 0.08;
     var moving = Math.abs((active ? 1 : 0) - glow) > 0.002;
     for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], tx = d.hx, ty = d.hy, ts = 1;
+      var d = dots[i], tx = d.hx, ty = d.hy, ts = 1, th = 0;
       var dx = mx - d.hx, dy = my - d.hy, dist = Math.sqrt(dx * dx + dy * dy);
       if (dist < RADIUS) {
         var t = (1 - dist / RADIUS) * glow;        // 0 at rim, 1 at centre
         var k = PULL * t * t * (3 - 2 * t);         // smooth pull toward the hole
         tx += dx * k; ty += dy * k;
         ts = 1 + 0.35 * Math.sin(t * Math.PI) - 0.9 * t * t * t; // swell on the slope, vanish at the bottom
+        th = Math.min(1, t * 1.7);                  // okraj medzi sivou a oranžovou, bližšie ku kurzoru plne sýta
       }
       d.x += (tx - d.x) * 0.14; d.y += (ty - d.y) * 0.14; d.s += (ts - d.s) * 0.14;
-      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05 || Math.abs(ts - d.s) > 0.005) moving = true;
+      d.h += (th - d.h) * (th > d.h ? HEAT_IN : HEAT_OUT);   // farba sa mení pomaly, nepreblikne
+      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05 || Math.abs(ts - d.s) > 0.005 || Math.abs(th - d.h) > 0.004) moving = true;
     }
     draw();
     if (moving) raf = requestAnimationFrame(tick);
