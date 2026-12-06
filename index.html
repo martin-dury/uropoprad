@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261206b">
+<link rel="stylesheet" href="site.css?v=20261206d">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -31,8 +31,8 @@
     <nav class="nav__links" aria-label="Hlavné menu">
       <a href="#kontakt">Kontakt</a>
       <a href="#objednanie">Objednanie</a>
-      <a href="#pristroje">Prístroje</a>
       <a href="#lekar">Lekár</a>
+      <a href="#pristroje">Prístroje</a>
       <a href="#napiste">eRecept</a>
       <a class="btn" href="objednanie.html">Objednať sa</a>
     </nav>
@@ -42,8 +42,8 @@
     <nav aria-label="Mobilné menu">
       <a href="#kontakt">Kontakt</a>
       <a href="#objednanie">Objednanie</a>
-      <a href="#pristroje">Prístroje</a>
       <a href="#lekar">Lekár</a>
+      <a href="#pristroje">Prístroje</a>
       <a href="#napiste">eRecept a otázky</a>
       <a href="objednanie.html">Objednať sa online</a>
     </nav>
@@ -215,6 +215,73 @@
   </div>
 </section>
 
+<section class="section" id="lekar" aria-label="Lekár a sestra">
+  <div class="container">
+    <div class="team" data-team>
+      <button type="button" class="team__arrow team__arrow--prev" data-team-prev aria-controls="tim-lekar tim-sestra" aria-label="Predchádzajúca karta">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+
+      <div class="team__slides">
+        <article class="person is-active" id="tim-lekar" aria-labelledby="h-lekar" aria-roledescription="karta">
+          <div class="person__text doctor">
+            <div class="head">
+              <p class="person__role">Lekár</p>
+              <h2 id="h-lekar">MUDr. Ján Vasiľ</h2>
+              <p class="lead">Vlastnú urologickú ambulanciu vedie od roku 2002.</p>
+            </div>
+            <p>Absolvent Karlovej univerzity v Hradci Králové, atestácia z urológie 1. a 2. stupňa (<span class="fill" data-fill="roky-atestacii">roky doplníme</span>). Pol roka praxe na súkromnej klinike v Paríži.</p>
+            <ol class="career" aria-label="Kde pracoval">
+              <li class="is-lead"><time>2006</time><b>Medical center s.r.o., urologická prax v Poprade</b></li>
+              <li><time>2002</time><b>Vlastná urologická ambulancia</b></li>
+              <li><span></span><b>Urologická ambulancia a chirurgické oddelenie, NsP Poprad</b></li>
+              <li><span></span><b>Urologické oddelenie, Levoča</b></li>
+              <li><span></span><b>Ústredná vojenská nemocnica Košice a Praha</b></li>
+              <li><span></span><b>Pfizer, Štokholm: 1. miesto v medzinárodnom teste odbornosti</b></li>
+            </ol>
+          </div>
+          <figure class="portrait crop" data-portrait>
+            <!-- DOČASNÝ portrét: nahradiť fotografiou lekára (pomer strán 4:5) -->
+            <img src="images/portret-lekar.svg" width="400" height="500" alt="Portrét MUDr. Jána Vasiľa">
+          </figure>
+        </article>
+
+        <article class="person" id="tim-sestra" aria-labelledby="h-sestra" aria-roledescription="karta">
+          <div class="person__text doctor">
+            <div class="head">
+              <p class="person__role">Zdravotná sestra</p>
+              <!-- DOČASNÉ meno: nahradiť skutočným menom sestry -->
+              <h2 id="h-sestra">Jana Kováčová</h2>
+              <p class="lead">Postará sa o vás od objednania až po odchod z ambulancie.</p>
+            </div>
+            <p>Zavolať jej alebo poslať SMS môžete na <a class="link" href="tel:+421911564593">0911 564 593</a>. Pred príchodom do ambulancie prešla viacerými oddeleniami:</p>
+            <ol class="career career--plain" aria-label="Kde mala prax">
+              <li class="is-lead"><b>Urologická ambulancia MUDr. Jána Vasiľa, Poprad</b></li>
+              <li><b>Urológia</b></li>
+              <li><b>Chirurgia</b></li>
+              <li><b>Gynekológia</b></li>
+              <li><b>Vyšné Hágy</b></li>
+            </ol>
+          </div>
+          <figure class="portrait crop" data-portrait>
+            <!-- DOČASNÝ portrét: nahradiť fotografiou sestry (pomer strán 4:5) -->
+            <img src="images/portret-sestra.svg" width="400" height="500" alt="Portrét zdravotnej sestry" loading="lazy">
+          </figure>
+        </article>
+      </div>
+
+      <button type="button" class="team__arrow team__arrow--next" data-team-next aria-controls="tim-lekar tim-sestra" aria-label="Ďalšia karta">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+      </button>
+
+      <div class="team__pager" role="group" aria-label="Vyberte kartu">
+        <button type="button" data-team-go="0" aria-pressed="true"><span class="num">01</span> Lekár</button>
+        <button type="button" data-team-go="1" aria-pressed="false"><span class="num">02</span> Sestra</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section band" id="pristroje" aria-labelledby="h-pristroje">
   <div class="container">
     <div class="head">
@@ -259,27 +326,6 @@
         </section>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section" id="lekar" aria-labelledby="h-lekar">
-  <div class="container split doctor">
-    <div>
-      <div class="head">
-        <h2 id="h-lekar">MUDr. Ján Vasiľ</h2>
-        <p class="lead">Vlastnú urologickú ambulanciu vedie od roku 2002.</p>
-      </div>
-      <p>Absolvent Karlovej univerzity v Hradci Králové, atestácia z urológie 1. a 2. stupňa (<span class="fill" data-fill="roky-atestacii">roky doplníme</span>). Pol roka praxe na súkromnej klinike v Paríži.</p>
-      <p>Sestra <span class="fill" data-fill="meno-sestry">meno doplníme</span> prešla urológiou, chirurgiou, gynekológiou a Vyšnými Hágmi.</p>
-    </div>
-    <ol class="career" aria-label="Kde pracoval">
-      <li class="is-lead"><time>2006</time><b>Medical center s.r.o., urologická prax v Poprade</b></li>
-      <li><time>2002</time><b>Vlastná urologická ambulancia</b></li>
-      <li><span></span><b>Urologická ambulancia a chirurgické oddelenie, NsP Poprad</b></li>
-      <li><span></span><b>Urologické oddelenie, Levoča</b></li>
-      <li><span></span><b>Ústredná vojenská nemocnica Košice a Praha</b></li>
-      <li><span></span><b>Pfizer, Štokholm: 1. miesto v medzinárodnom teste odbornosti</b></li>
-    </ol>
   </div>
 </section>
 
@@ -527,6 +573,66 @@
       });
     });
     if (tabs.length) select(tabs[0]);
+  })();
+
+  // Lekár a sestra: prepínanie kariet šípkami, klávesmi aj potiahnutím prstom
+  (function () {
+    var team = document.querySelector("[data-team]"); if (!team) return;
+    var cards = Array.prototype.slice.call(team.querySelectorAll(".person"));
+    var pager = Array.prototype.slice.call(team.querySelectorAll("[data-team-go]"));
+    var cur = 0;
+    function go(i, dir) {
+      i = (i + cards.length) % cards.length; if (i === cur) return;
+      var from = cards[cur], to = cards[i];
+      from.style.setProperty("--dir", -dir);
+      to.style.transition = "none"; to.style.setProperty("--dir", dir); void to.offsetWidth; to.style.transition = "";
+      from.classList.remove("is-active"); from.inert = true;
+      to.classList.add("is-active"); to.inert = false;
+      pager.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      cur = i;
+    }
+    cards.forEach(function (c, k) { c.inert = k !== cur; });
+    team.querySelector("[data-team-prev]").addEventListener("click", function () { go(cur - 1, -1); });
+    team.querySelector("[data-team-next]").addEventListener("click", function () { go(cur + 1, 1); });
+    pager.forEach(function (b, k) { b.addEventListener("click", function () { go(k, k > cur ? 1 : -1); }); });
+    team.addEventListener("keydown", function (e) {
+      if (e.target.closest("a, input, textarea")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, -1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1, 1); }
+    });
+    var sx = null, sy = 0;
+    var slides = team.querySelector(".team__slides");
+    slides.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") { sx = e.clientX; sy = e.clientY; } });
+    slides.addEventListener("pointerup", function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    });
+
+    // Portrét sa nakláňa za kurzorom, s odleskom a posúvajúcim sa tieňom
+    var fine = window.matchMedia("(hover: hover)").matches;
+    Array.prototype.slice.call(team.querySelectorAll("[data-portrait]")).forEach(function (fig) {
+      var img = fig.querySelector("img"), layer = document.createElement("div");
+      layer.className = "portrait__layer"; fig.insertBefore(layer, img); layer.appendChild(img);
+      if (!fine) return;
+      var glare = document.createElement("div"); glare.className = "portrait__glare";
+      layer.appendChild(glare);
+
+      // plynulé dobiehanie za kurzorom
+      var tx = 0.5, ty = 0.5, ton = 0, x = 0.5, y = 0.5, on = 0, raf = 0;
+      function tick() {
+        x += (tx - x) * 0.12; y += (ty - y) * 0.12; on += (ton - on) * 0.1;
+        fig.style.setProperty("--x", x.toFixed(4)); fig.style.setProperty("--y", y.toFixed(4)); fig.style.setProperty("--on", on.toFixed(4));
+        raf = (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(ton - on) > 0.002) ? requestAnimationFrame(tick) : 0;
+      }
+      function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+      fig.addEventListener("pointermove", function (e) {
+        var r = fig.getBoundingClientRect();
+        tx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); ty = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        if (!ton) { x = tx; y = ty; } ton = 1; kick();
+      });
+      fig.addEventListener("pointerleave", function () { ton = 0; tx = 0.5; ty = 0.5; kick(); });
+    });
   })();
 
   // Oznam z administrácie (dovolenka.html)
