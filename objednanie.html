@@ -26,7 +26,7 @@
       <span>Urologická ambulancia, Poprad</span>
     </a>
     <nav class="nav__links" aria-label="Hlavné menu">
-      <a href="index.html#hodiny">Hodiny a adresa</a>
+      <a href="index.html#kontakt">Kontakt</a>
       <a href="index.html#objednanie">Ako sa objednať</a>
       <a href="index.html#napiste">eRecept</a>
       <a class="btn" href="tel:+421911564593" aria-label="Zavolať na 0911 564 593" title="0911 564 593">Zavolať</a>
@@ -36,7 +36,7 @@
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="Mobilné menu">
       <a href="index.html">Úvod</a>
-      <a href="index.html#hodiny">Hodiny a adresa</a>
+      <a href="index.html#kontakt">Kontakt</a>
       <a href="index.html#napiste">eRecept a otázky</a>
       <a href="tel:+421911564593">Zavolať 0911 564 593</a>
     </nav>
@@ -275,16 +275,24 @@
   $("visitKeys").innerHTML = U.VISITS.map(function (v) {
     return '<label class="key"><input type="radio" name="visit" value="' + v.id + '"><span><b>' + esc(v.name) + "</b><small>" + esc(v.note) + "</small></span></label>";
   }).join("");
+  var LIMIT_MSG = "Na toto číslo už máte objednané 2 termíny, viac sa cez web nedá. Ďalší termín si dohodnite telefonicky na <a class=\"link\" href=\"tel:+421911564593\">0911&nbsp;564&nbsp;593</a>.";
   function vHelp(kind, text) { var h = $("v-help"); h.className = "form-help" + (kind ? " is-" + kind : ""); h.innerHTML = text; }
   function doVerify() {
     var raw = $("v-tel").value.trim(), digits = raw.replace(/[^\d+]/g, "");
     if (digits.replace(/\D/g, "").length < 9) { $("v-tel").setAttribute("aria-invalid", "true"); vHelp("err", "Zadajte celé telefónne číslo, napríklad 0905 123 456."); $("v-tel").focus(); return; }
     var btn = $("verifyBtn"); btn.disabled = true; btn.setAttribute("aria-busy", "true"); vHelp("", "Overujeme číslo…");
-    rpc("check_patient", { p_phone: raw }).then(function (ok) {
-      if (ok === true) {
+    rpc("verify_patient", { p_phone: raw }).catch(function (e) {
+      // staršia databáza bez verify_patient: overí aspoň evidenciu
+      if (String(e.message).indexOf("verify_patient") > -1) return rpc("check_patient", { p_phone: raw }).then(function (ok) { return ok === true ? "ok" : "not_patient"; });
+      throw e;
+    }).then(function (res) {
+      if (res === "ok") {
         state.phone = raw; $("v-tel").removeAttribute("aria-invalid");
         vHelp("ok", "Číslo je v evidencii ambulancie.");
         $("visits").disabled = false;
+      } else if (res === "limit") {
+        state.phone = null; $("visits").disabled = true; $("v-tel").setAttribute("aria-invalid", "true");
+        vHelp("err", LIMIT_MSG);
       } else {
         state.phone = null; $("visits").disabled = true; $("v-tel").setAttribute("aria-invalid", "true");
         vHelp("err", "Toto číslo v evidencii nemáme. Skúste číslo, ktoré ste nahlásili v ambulancii, alebo zavolajte na <a class=\"link\" href=\"tel:+421911564593\">0911 564 593</a>.");
@@ -429,6 +437,9 @@
       } else if (m.indexOf("NOT_PATIENT") > -1) {
         goStep(1); state.phone = null; $("visits").disabled = true; updateNav();
         alertBox("Telefónne číslo sme v evidencii nenašli. Zavolajte, prosím, na 0911 564 593.");
+      } else if (m.indexOf("LIMIT_REACHED") > -1) {
+        goStep(1); state.phone = null; $("visits").disabled = true; updateNav();
+        alertBox(LIMIT_MSG);
       } else if (m.indexOf("NOT_CONFIGURED") > -1) { notConfigured(); }
       else fHelp("err", "Objednanie sa nepodarilo. Skúste to znova alebo zavolajte na <a class=\"link\" href=\"tel:+421911564593\">0911 564 593</a>.");
     }).then(function () { $("submitBtn").disabled = false; });
