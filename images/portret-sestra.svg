@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <!-- DOČASNÝ ilustračný portrét sestry, nahradiť skutočnou fotografiou -->
+  <defs>
+    <pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#030e1a" fill-opacity=".14"/></pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eef0"/><stop offset="1" stop-color="#d3dde1"/></linearGradient>
+    <linearGradient id="scrub" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fa5b6"/><stop offset=".5" stop-color="#93b7c7"/><stop offset="1" stop-color="#7499ab"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d3bb"/><stop offset="1" stop-color="#e2b99d"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4b3a"/><stop offset="1" stop-color="#553829"/></linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <circle cx="96" cy="128" r="116" fill="#e97219" fill-opacity=".10"/>
+  <g transform="translate(-50 -125) scale(1.25)">
+
+  <!-- vlasy vzadu (mikádo po plecia) -->
+  <path d="M128 250 C118 180 156 158 200 158 C246 158 284 182 272 250 C270 300 282 340 290 372 L110 372 C118 340 130 300 128 250 Z" fill="url(#hair)"/>
+
+  <!-- telo: zdravotnícka blúzka -->
+  <path d="M44 500 C52 422 108 388 166 378 L234 378 C292 388 348 422 356 500 Z" fill="url(#scrub)"/>
+  <path d="M166 378 L200 436 L234 378" fill="#e2b99d"/>
+  <path d="M162 376 L200 444 L238 376" fill="none" stroke="#5f8597" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M250 440 h44 v36 h-44 Z" fill="none" stroke="#5f8597" stroke-width="2"/>
+  <rect x="258" y="428" width="4" height="20" fill="#2f3943"/>
+  <rect x="266" y="430" width="4" height="18" fill="#e97219"/>
+  <!-- šnúrka s menovkou -->
+  <path d="M170 382 C170 420 180 452 196 470 M230 382 C230 420 220 452 204 470" fill="none" stroke="#e97219" stroke-width="3"/>
+  <rect x="184" y="466" width="32" height="22" fill="#fbfdfd" stroke="#b9c3c7" stroke-width="2"/>
+  <rect x="190" y="473" width="20" height="3" fill="#58626a"/>
+
+  <!-- krk -->
+  <path d="M180 322 h40 v50 c-10 12 -30 12 -40 0 Z" fill="#ddb091"/>
+  <!-- uši a náušnice -->
+  <ellipse cx="140" cy="262" rx="10" ry="17" fill="#e5bd9f"/>
+  <ellipse cx="260" cy="262" rx="10" ry="17" fill="#e5bd9f"/>
+  <circle cx="140" cy="282" r="3.5" fill="#e97219"/>
+  <circle cx="260" cy="282" r="3.5" fill="#e97219"/>
+  <!-- hlava -->
+  <ellipse cx="200" cy="252" rx="60" ry="74" fill="url(#skin)"/>
+  <!-- ofina a vlasy vpredu -->
+  <path d="M138 258 C130 196 164 168 204 170 C246 172 272 204 262 256 C256 226 242 206 222 198 C200 214 168 222 146 226 C142 236 139 246 138 258 Z" fill="url(#hair)"/>
+  <!-- obočie -->
+  <path d="M166 236 q13 -7 27 -2" fill="none" stroke="#5a3b2c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M207 234 q13 -5 27 2" fill="none" stroke="#5a3b2c" stroke-width="4" stroke-linecap="round"/>
+  <!-- oči -->
+  <ellipse cx="180" cy="255" rx="4.6" ry="3.8" fill="#2b3036"/>
+  <ellipse cx="220" cy="255" rx="4.6" ry="3.8" fill="#2b3036"/>
+  <path d="M172 250 q8 -5 16 0 M212 250 q8 -5 16 0" fill="none" stroke="#2b3036" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- líca -->
+  <ellipse cx="166" cy="282" rx="13" ry="7" fill="#e79c86" fill-opacity=".35"/>
+  <ellipse cx="234" cy="282" rx="13" ry="7" fill="#e79c86" fill-opacity=".35"/>
+  <!-- nos a úsmev -->
+  <path d="M200 262 C198 274 195 282 199 287 q4 2 8 -1" fill="none" stroke="#c48f70" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M182 302 q18 13 36 0" fill="#ffffff" stroke="#a5604c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
