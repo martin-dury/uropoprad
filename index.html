@@ -52,6 +52,7 @@
 
 <main id="main">
 
+<div class="hero-field">
 <section class="hero" aria-labelledby="h-hero">
   <div class="container">
     <div class="hero__text">
@@ -94,6 +95,7 @@
     </figure>
   </div>
 </section>
+</div>
 
 <section class="section--s contact-sec" id="kontakt" aria-label="Kontakt a správa do ambulancie">
   <div class="container contact">
@@ -326,8 +328,9 @@
 <script>
 /* Hero dot field: dots on the 24px grid sink toward the cursor, as if into a hole */
 (function () {
-  var hero = document.querySelector(".hero");
+  var hero = document.querySelector(".hero-field");   // hlavná sekcia + fotka polikliniky
   if (!hero || !window.HTMLCanvasElement) return;
+  var photo = hero.querySelector(".photo-band [data-slot]");
   var cv = document.createElement("canvas");
   cv.className = "hero__dots"; cv.setAttribute("aria-hidden", "true");
   var ctx = cv.getContext("2d"); if (!ctx) return;
@@ -347,6 +350,8 @@
     var r = hero.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
+    // bodky sa začnú strácať od polovice fotky a zmiznú na konci poľa
+    if (photo) { var p = photo.getBoundingClientRect(); hero.style.setProperty("--fade-a", Math.round(p.top - r.top + p.height / 2) + "px"); }
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     dots = [];

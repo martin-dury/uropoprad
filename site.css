@@ -83,12 +83,15 @@ h1, h2, h3 { font-optical-sizing: auto; }
 .mobile-menu a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; isolation: isolate; overflow: clip; border-bottom: 1px solid var(--color-rule); }
-.hero { --color-dot-hero: color-mix(in oklab, var(--color-ink) 32%, transparent); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain), radial-gradient(circle at 1.2px 1.2px, var(--color-dot-hero) 1.2px, transparent 1.6px); background-size: 160px 160px, 24px 24px; -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent); mask-image: linear-gradient(to bottom, black 55%, transparent); }
+.hero { position: relative; }
+/* Bodkované pole pod hlavnou sekciou aj fotkou polikliniky; od polovice fotky sa stráca.
+   --fade-a / --fade-b nastavuje skript podľa polohy fotky, hodnoty tu sú záloha bez JS. */
+.hero-field { --color-dot-hero: color-mix(in oklab, var(--color-ink) 32%, transparent); --fade-a: 70%; --fade-b: 100%; position: relative; isolation: isolate; overflow: clip; }
+.hero-field::before, .hero__dots { -webkit-mask-image: linear-gradient(to bottom, black var(--fade-a), transparent var(--fade-b)); mask-image: linear-gradient(to bottom, black var(--fade-a), transparent var(--fade-b)); }
+.hero-field::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain), radial-gradient(circle at 1.2px 1.2px, var(--color-dot-hero) 1.2px, transparent 1.6px); background-size: 160px 160px, 24px 24px; }
 /* Interactive dot field: canvas takes over the dots, ::before keeps only the grain */
-.hero.has-dots::before { background-image: var(--grain); background-size: 160px 160px; }
-.hero__dots { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent); mask-image: linear-gradient(to bottom, black 55%, transparent); }
+.hero-field.has-dots::before { background-image: var(--grain); background-size: 160px 160px; }
+.hero__dots { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 .hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; padding-block: clamp(var(--space-2xl), 12vh, 8rem); }
 .hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
 .hero h1 { max-width: 14ch; font-size: clamp(2.75rem, 3.8vw + 1rem, 4.75rem); line-height: 1; }
