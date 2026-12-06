@@ -12,7 +12,7 @@ window.URO = {
 
   /* Kontaktný formulár a eRecept posiela Edge Function "contact".
      Kým nie je nasadená, nechajte false: formulár povie, že nič neodoslal. */
-  CONTACT_ENABLED: false,
+  CONTACT_ENABLED: true,
 
   /* Ordinačné hodiny (1 = pondelok ... 5 = piatok) */
   OPEN: { 1: ["07:00", "14:30"], 2: ["07:00", "14:30"], 3: ["07:00", "14:30"], 4: ["07:00", "14:30"], 5: ["07:00", "14:30"] },
