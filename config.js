@@ -7,8 +7,8 @@
 window.URO = {
   /* Supabase: Project Settings > API (Project URL a publishable key).
      Nikdy sem nedávajte service_role kľúč. */
-  SUPABASE_URL: "",   // napr. "https://abcdxyz.supabase.co"
-  SUPABASE_KEY: "",   // napr. "sb_publishable_..."
+  SUPABASE_URL: "https://kbbxawjvmuegakgtzjxe.supabase.co",
+  SUPABASE_KEY: "sb_publishable_OWLrxtiTSWNmq9PNhYHPJQ_B20BGAJt",
 
   /* Kontaktný formulár a eRecept posiela Edge Function "contact".
      Kým nie je nasadená, nechajte false: formulár povie, že nič neodoslal. */
