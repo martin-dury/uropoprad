@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacienti pre online objednanie, administrácia</title>
+<meta name="description" content="Zoznam telefónnych čísel pacientov, ktorí sa môžu objednať online. Iba pre personál ambulancie.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+<script src="config.js"></script>
+</head>
+<body class="admin">
+<a class="skip" href="#main">Preskočiť na obsah</a>
+
+<header class="abar">
+  <div class="container">
+    <a class="brand" href="index.html"><b>MUDr. Ján Vasiľ</b><span>Administrácia ambulancie</span></a>
+    <nav class="atabs" aria-label="Administrácia">
+      <a href="rezervacie.html">Rezervácie</a>
+      <a href="pacienti.html" aria-current="page">Pacienti</a>
+      <a href="dovolenka.html">Dovolenka a oznam</a>
+    </nav>
+    <div class="who" id="who" hidden><span id="whoEmail"></span><button type="button" class="btn btn--sm" id="logoutBtn">Odhlásiť</button></div>
+  </div>
+</header>
+
+<main class="amain" id="main">
+  <div class="container">
+    <div class="ahead">
+      <div>
+        <h1>Pacienti</h1>
+        <p>Online sa môžu objednať iba ľudia z tohto zoznamu. Web overí telefónne číslo, ktoré pacient zadá, proti číslam nižšie.</p>
+      </div>
+    </div>
+
+    <section class="panel-a login" id="loginCard" aria-labelledby="loginH">
+      <h2 id="loginH">Prihlásenie</h2>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Heslo</label><input class="input" id="l-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--primary" id="loginBtn" type="submit">Prihlásiť sa</button>
+      </form>
+      <div id="loginMsg"></div>
+    </section>
+
+    <div id="app" hidden>
+      <div class="agrid">
+        <section class="panel-a" aria-labelledby="listH">
+          <div class="btns" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <h2 id="listH" style="margin: 0;">Zoznam</h2>
+            <span class="count" id="count"></span>
+          </div>
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label for="q">Hľadať podľa mena alebo čísla</label>
+            <input class="input" id="q" type="search" autocomplete="off" placeholder="Napríklad Novák alebo 0905">
+          </div>
+          <div id="listMsg"></div>
+          <div id="list"></div>
+        </section>
+
+        <section class="panel-a" aria-labelledby="addH">
+          <h2 id="addH">Pridať pacienta</h2>
+          <form id="addForm" class="stack" novalidate>
+            <div class="field"><label for="p-name">Meno a priezvisko</label><input class="input" id="p-name" autocomplete="off" required></div>
+            <div class="field"><label for="p-phone">Telefón</label><input class="input" id="p-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="0905 123 456" required></div>
+            <div class="field"><label for="p-note">Poznámka <small>nepovinné, vidí ju iba personál</small></label><input class="input" id="p-note" autocomplete="off"></div>
+            <div class="btns"><button class="btn btn--primary" id="addBtn" type="submit">Pridať do zoznamu</button></div>
+          </form>
+          <div id="addMsg"></div>
+          <p class="form-help" style="margin-top: var(--space-md);">Ak číslo v zozname už je, meno a poznámka sa prepíšu.</p>
+
+          <details class="more">
+            <summary>Pridať viac pacientov naraz</summary>
+            <form id="bulkForm" class="stack" novalidate>
+              <div class="field">
+                <label for="bulk">Jeden pacient na riadok: meno, bodkočiarka, telefón</label>
+                <textarea class="input" id="bulk" rows="6" placeholder="Ján Novák; 0905 123 456&#10;Peter Kováč; 0911 222 333"></textarea>
+              </div>
+              <div class="btns"><button class="btn" id="bulkBtn" type="submit">Pridať všetkých</button></div>
+            </form>
+            <div id="bulkMsg"></div>
+          </details>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--slim">
+  <div class="container"><p class="footer__legal">Administrácia je iba pre personál ambulancie. Po 30 minútach nečinnosti vás odhlási.</p></div>
+</footer>
+
+<script src="admin.js"></script>
+<script>
+(function () {
+  var A = window.Admin, $ = A.$, esc = A.esc;
+  var all = [], timer = null;
+
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+  function phoneOk(s) { var d = digits(s); return d.length >= 9 && d.length <= 15; }
+
+  function render() {
+    var q = $("q").value.trim().toLowerCase(), qd = digits(q).replace(/^0/, "");
+    var rows = all.filter(function (p) {
+      if (!q) return true;
+      return p.full_name.toLowerCase().indexOf(q) > -1 || (qd && digits(p.phone).indexOf(qd) > -1);
+    });
+    $("count").textContent = all.length === 1 ? "1 pacient" : (all.length >= 2 && all.length <= 4 ? all.length + " pacienti" : all.length + " pacientov");
+    if (!all.length) { $("list").innerHTML = '<div class="empty">Zoznam je prázdny. Pridajte prvého pacienta vpravo.</div>'; return; }
+    if (!rows.length) { $("list").innerHTML = '<div class="empty">Nikto nezodpovedá hľadaniu.</div>'; return; }
+    $("list").innerHTML = '<ul class="alist">' + rows.map(function (p) {
+      return '<li><div><b>' + esc(p.full_name) + '</b><div class="sub"><span class="phone">' + esc(p.phone) + "</span>" +
+        (p.note ? ", " + esc(p.note) : "") + ", pridaný " + esc(p.created) + "</div></div>" +
+        '<button type="button" class="btn btn--sm btn--danger" data-del="' + esc(p.id) + '" aria-label="Odstrániť ' + esc(p.full_name) + ' zo zoznamu">Odstrániť</button></li>';
+    }).join("") + "</ul>";
+  }
+
+  function load() {
+    A.rpc("admin_list_patients", { p_q: null }).then(function (rows) { all = rows || []; render(); })
+      .catch(function (e) { A.handleErr(e, "listMsg"); });
+  }
+
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
+
+  $("list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    A.confirmTwice(b, "Naozaj odstrániť?", function () {
+      A.busy(b, "");
+      A.rpc("admin_delete_patient", { p_id: b.getAttribute("data-del") }).then(load).catch(function (err) { A.handleErr(err, "listMsg"); });
+    });
+  });
+
+  $("addForm").addEventListener("submit", function (e) {
+    e.preventDefault(); A.msg("addMsg");
+    var name = $("p-name").value.trim(), phone = $("p-phone").value.trim();
+    $("p-name").setAttribute("aria-invalid", name.length < 3 ? "true" : "false");
+    $("p-phone").setAttribute("aria-invalid", phoneOk(phone) ? "false" : "true");
+    if (name.length < 3) { A.msg("addMsg", "err", "Doplňte meno a priezvisko."); $("p-name").focus(); return; }
+    if (!phoneOk(phone)) { A.msg("addMsg", "err", "Skontrolujte telefónne číslo."); $("p-phone").focus(); return; }
+    var btn = $("addBtn"); A.busy(btn, "Pridávam");
+    A.rpc("admin_add_patient", { p_phone: phone, p_full_name: name, p_note: $("p-note").value.trim() || null })
+      .then(function (r) {
+        A.msg("addMsg", "ok", esc(r.full_name) + " je v zozname. Môže sa objednať online s číslom " + esc(r.phone) + ".");
+        $("addForm").reset(); $("p-name").focus(); load();
+      })
+      .catch(function (err) {
+        var m = String(err.message);
+        if (m.indexOf("PHONE_INVALID") > -1) A.msg("addMsg", "err", "Skontrolujte telefónne číslo.");
+        else A.handleErr(err, "addMsg");
+      })
+      .then(function () { A.idle(btn); });
+  });
+
+  $("bulkForm").addEventListener("submit", function (e) {
+    e.preventDefault(); A.msg("bulkMsg");
+    var lines = $("bulk").value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var items = [], bad = [];
+    lines.forEach(function (l) {
+      var p = l.split(/[;\t]/);
+      var name = (p[0] || "").trim(), phone = (p[1] || "").trim();
+      if (name.length >= 3 && phoneOk(phone)) items.push({ name: name, phone: phone }); else bad.push(l);
+    });
+    if (!items.length) { A.msg("bulkMsg", "err", "Nenašiel som žiadny riadok v tvare meno; telefón."); return; }
+    var btn = $("bulkBtn"), done = 0, failed = [];
+    A.busy(btn, "Pridávam 0 z " + items.length);
+    items.reduce(function (p, it) {
+      return p.then(function () {
+        return A.rpc("admin_add_patient", { p_phone: it.phone, p_full_name: it.name, p_note: null })
+          .then(function () { done++; }, function () { failed.push(it.name + "; " + it.phone); })
+          .then(function () { btn.lastChild.textContent = "Pridávam " + (done + failed.length) + " z " + items.length; });
+      });
+    }, Promise.resolve()).then(function () {
+      var html = "Pridaných: " + done + ".";
+      var skipped = bad.concat(failed);
+      if (skipped.length) html += " Tieto riadky som preskočil, skontrolujte ich:<ul>" + skipped.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>";
+      A.msg("bulkMsg", skipped.length ? "warn" : "ok", html);
+      $("bulk").value = skipped.join("\n");
+      A.idle(btn); load();
+    });
+  });
+
+  A.start(load);
+})();
+</script>
+</body>
+</html>

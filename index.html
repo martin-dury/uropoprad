@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urológ Poprad, MUDr. Ján Vasiľ, Poliklinika Adus</title>
+<meta name="description" content="Urologická ambulancia MUDr. Jána Vasiľa na 1. poschodí Polikliniky Adus v Poprade. Zmluvy so všetkými poisťovňami, online objednanie pre pacientov ambulancie.">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+
+<div class="notice" id="notice" hidden role="status">
+  <div class="container"><strong id="noticeL1"></strong><span id="noticeL2"></span></div>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#main" aria-label="Urologická ambulancia MUDr. Ján Vasiľ, na začiatok">
+      <b>MUDr. Ján Vasiľ</b>
+      <span>Urologická ambulancia, Poprad</span>
+    </a>
+    <nav class="nav__links" aria-label="Hlavné menu">
+      <a href="#hodiny">Hodiny a adresa</a>
+      <a href="#objednanie">Objednanie</a>
+      <a href="#pristroje">Prístroje</a>
+      <a href="#lekar">Lekár</a>
+      <a href="#napiste">eRecept</a>
+      <a class="btn" href="objednanie.html">Objednať sa</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobilné menu">
+      <a href="#hodiny">Hodiny a adresa</a>
+      <a href="#objednanie">Objednanie</a>
+      <a href="#pristroje">Prístroje</a>
+      <a href="#lekar">Lekár</a>
+      <a href="#napiste">eRecept a otázky</a>
+      <a href="objednanie.html">Objednať sa online</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="container">
+    <div class="hero__text">
+      <p class="status" id="status" role="status">Pondelok až piatok od 07:00 do 14:30</p>
+      <h1 id="h-hero">Urológia na prvom poschodí Adusu</h1>
+      <p class="lead">MUDr. Ján Vasiľ. Zmluvy s VšZP, Dôverou aj Union.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="objednanie.html">Vybrať termín</a>
+        <a class="btn" href="tel:+421911564593">Zavolať</a>
+      </div>
+    </div>
+
+    <div class="organiser" aria-label="Denný program ambulancie">
+      <div class="lids" aria-hidden="true">
+        <span class="lid" data-dow="1">Po</span>
+        <span class="lid" data-dow="2">Ut</span>
+        <span class="lid" data-dow="3">St</span>
+        <span class="lid" data-dow="4">Št</span>
+        <span class="lid" data-dow="5">Pi</span>
+      </div>
+      <div class="label crop">
+        <div class="label__head"><b id="dayTitle">Bežný deň</b><span id="dayNow">07:00 až 14:30</span></div>
+        <ol class="day" id="dayList">
+          <li data-from="07:00" data-to="08:00"><span class="day__t"><time>07:00</time> až <time>08:00</time></span><span>Odbery krvi</span></li>
+          <li data-from="08:00" data-to="12:00"><span class="day__t"><time>08:00</time> až <time>12:00</time></span><span>Vyšetrenia a kontroly</span></li>
+          <li data-from="12:00" data-to="13:00"><span class="day__t"><time>12:00</time> až <time>13:00</time></span><span>Výsledky (MR, moč)</span></li>
+          <li data-from="13:00" data-to="13:30"><span class="day__t"><time>13:00</time> až <time>13:30</time></span><span>Obedňajšia prestávka</span></li>
+          <li data-from="13:30" data-to="14:30"><span class="day__t"><time>13:30</time> až <time>14:30</time></span><span>Administratíva</span></li>
+        </ol>
+        <p class="label__stub">Akútne stavy ošetrujeme pomedzi objednaných pacientov.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="hodiny" aria-labelledby="h-hodiny">
+  <div class="container split">
+    <div>
+      <div class="head">
+        <h2 id="h-hodiny">Poliklinika Adus, prvé poschodie</h2>
+        <p class="lead">Ordinujeme od pondelka do piatku, 07:00 až 14:30.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Adresa</dt><dd>Mnoheľova 2, 058 01 Poprad</dd></div>
+        <div><dt>Telefón</dt><dd><a href="tel:+421911564593">0911 564 593</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:vasil@urologpoprad.sk">vasil@urologpoprad.sk</a></dd></div>
+      </dl>
+    </div>
+    <div class="map crop" id="map">
+      <iframe src="https://maps.google.com/maps?q=Poliklinika%20Adus%2C%20Mnoh%C4%BEova%202%2C%20Poprad&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa: Poliklinika Adus, Mnoheľova 2, Poprad" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section--s photo-band" aria-label="Poliklinika Adus">
+  <div class="container">
+    <figure class="photo crop" data-slot="budova" data-alt="Poliklinika Adus zvonku, vchod do budovy">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Krankenhaus_002_2015_03_24.jpg/1280px-Krankenhaus_002_2015_03_24.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Krankenhaus_002_2015_03_24.jpg/960px-Krankenhaus_002_2015_03_24.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Krankenhaus_002_2015_03_24.jpg/1280px-Krankenhaus_002_2015_03_24.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Krankenhaus_002_2015_03_24.jpg/1920px-Krankenhaus_002_2015_03_24.jpg 1920w" sizes="(min-width: 90rem) 1312px, 100vw" width="3444" height="2894" alt="Svetlá nemocničná chodba so zábradlím" loading="lazy" style="object-position: 50% 55%">
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="objednanie" aria-labelledby="h-objednanie">
+  <div class="container rows-wrap">
+    <div class="head">
+      <h2 id="h-objednanie">Ako sa k nám objednať</h2>
+      <p class="lead">Termíny po 15 minútach.</p>
+    </div>
+    <ul class="rows">
+      <li>
+        <h3>Online</h3>
+        <p>Pre pacientov ambulancie. Preventívka a kontrola <span class="mono">08:00</span> až <span class="mono">12:00</span>, výsledky <span class="mono">12:00</span> až <span class="mono">13:00</span>.</p>
+        <a class="btn" href="objednanie.html">Vybrať termín</a>
+      </li>
+      <li>
+        <h3>Telefonicky</h3>
+        <p>Zavolajte alebo pošlite SMS sestričke.</p>
+        <a class="btn" href="tel:+421911564593">0911 564 593</a>
+      </li>
+      <li>
+        <h3>Noví pacienti</h3>
+        <p>Z kapacitných dôvodov prijímame nových pacientov len po konzultácii s lekárom.</p>
+        <a class="btn" href="mailto:vasil@urologpoprad.sk">Napísať e-mail</a>
+      </li>
+      <li>
+        <h3>eRecept</h3>
+        <p>Lieky, ktoré užívate dlhodobo, vám predpíšeme na požiadanie.</p>
+        <a class="btn" href="#napiste">Požiadať</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section band" id="pristroje" aria-labelledby="h-pristroje">
+  <div class="container">
+    <div class="head">
+      <h2 id="h-pristroje">Vyšetríme vás priamo v ambulancii</h2>
+      <p class="lead">Štyri prístroje, bez posielania na iné pracovisko.</p>
+    </div>
+    <div class="devices" data-switch>
+      <div class="tabs" role="tablist" aria-label="Prístroje">
+        <button type="button" class="tab" role="tab" id="t-usg" aria-controls="p-usg" aria-selected="true">Ultrazvuk</button>
+        <button type="button" class="tab" role="tab" id="t-cys" aria-controls="p-cys" aria-selected="false" tabindex="-1">Cystoskopia</button>
+        <button type="button" class="tab" role="tab" id="t-uro" aria-controls="p-uro" aria-selected="false" tabindex="-1">Urodynamika</button>
+        <button type="button" class="tab" role="tab" id="t-bio" aria-controls="p-bio" aria-selected="false" tabindex="-1">Biopsia prostaty</button>
+      </div>
+      <div>
+        <section class="panel label" role="tabpanel" id="p-usg" aria-labelledby="t-usg">
+          <div class="label__head"><b>Ultrazvuk</b><span>GE Versana Balance</span></div>
+          <dl>
+            <div><dt>Ukáže</dt><dd>Obličky, močový mechúr, prostatu a semenníky.</dd></div>
+            <div><dt>Priebeh</dt><dd>Bez bolesti, obraz vidí lekár hneď počas vyšetrenia.</dd></div>
+          </dl>
+        </section>
+        <section class="panel label" role="tabpanel" id="p-cys" aria-labelledby="t-cys">
+          <div class="label__head"><b>Flexibilná cystoskopia</b><span>Olympus</span></div>
+          <dl>
+            <div><dt>Ukáže</dt><dd>Močovú rúru a vnútro mechúra, ohybným tenkým nástrojom.</dd></div>
+            <div><dt>Kedy</dt><dd>Napríklad pri krvi v moči alebo opakovaných zápaloch.</dd></div>
+          </dl>
+        </section>
+        <section class="panel label" role="tabpanel" id="p-uro" aria-labelledby="t-uro">
+          <div class="label__head"><b>Urodynamika</b><span>urodynamický prístroj</span></div>
+          <dl>
+            <div><dt>Zmeria</dt><dd>Ako sa mechúr plní, vyprázdňuje a ako drží moč.</dd></div>
+            <div><dt>Kedy</dt><dd>Pri inkontinencii a ťažkostiach s močením.</dd></div>
+          </dl>
+        </section>
+        <section class="panel label" role="tabpanel" id="p-bio" aria-labelledby="t-bio">
+          <div class="label__head"><b>Biopsia prostaty</b><span>bioptická pištoľ</span></div>
+          <dl>
+            <div><dt>Čo to je</dt><dd>Odber drobných vzoriek z prostaty na histologické vyšetrenie.</dd></div>
+            <div><dt>Kedy</dt><dd>Pri podozrení na nádor, napríklad pri zvýšenom PSA.</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="lekar" aria-labelledby="h-lekar">
+  <div class="container split doctor">
+    <div>
+      <div class="head">
+        <h2 id="h-lekar">MUDr. Ján Vasiľ</h2>
+        <p class="lead">Vlastnú urologickú ambulanciu vedie od roku 2002.</p>
+      </div>
+      <p>Absolvent Karlovej univerzity v Hradci Králové, atestácia z urológie 1. a 2. stupňa (<span class="fill" data-fill="roky-atestacii">roky doplníme</span>). Pol roka praxe na súkromnej klinike v Paríži.</p>
+      <p>Sestra <span class="fill" data-fill="meno-sestry">meno doplníme</span> prešla urológiou, chirurgiou, gynekológiou a Vyšnými Hágmi.</p>
+    </div>
+    <ol class="career" aria-label="Kde pracoval">
+      <li class="is-lead"><time>2006</time><b>Medical center s.r.o., urologická prax v Poprade</b></li>
+      <li><time>2002</time><b>Vlastná urologická ambulancia</b></li>
+      <li><span></span><b>Urologická ambulancia a chirurgické oddelenie, NsP Poprad</b></li>
+      <li><span></span><b>Urologické oddelenie, Levoča</b></li>
+      <li><span></span><b>Ústredná vojenská nemocnica Košice a Praha</b></li>
+      <li><span></span><b>Pfizer, Štokholm: 1. miesto v medzinárodnom teste odbornosti</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section band" id="napiste" aria-labelledby="h-napiste">
+  <div class="container contact">
+    <div>
+      <div class="head">
+        <h2 id="h-napiste">eRecept a otázky</h2>
+        <p class="lead">Správa príde priamo do ambulancie, ozveme sa vám.</p>
+      </div>
+      <div class="insurers" aria-label="Zmluvné poisťovne">
+        <img src="images/vszp-transparent-m.png" alt="Všeobecná zdravotná poisťovňa" height="36" width="120" loading="lazy">
+        <img src="images/dovera-transparent2-m.png" alt="Dôvera" height="36" width="120" loading="lazy">
+        <img src="images/union-transparent-m.png" alt="Union" height="36" width="120" loading="lazy">
+      </div>
+    </div>
+
+    <form class="form" id="msgForm" data-endpoint="" novalidate>
+      <div class="field">
+        <label for="f-tema">Téma</label>
+        <select id="f-tema" name="tema" class="input">
+          <option>Objednanie eReceptu</option>
+          <option>Otázka k vyšetreniu</option>
+          <option>Zmena alebo zrušenie termínu</option>
+          <option>Iné</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-meno">Meno a priezvisko</label>
+        <input id="f-meno" name="meno" class="input" autocomplete="name" required>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="f-tel">Telefón</label>
+          <input id="f-tel" name="telefon" type="tel" inputmode="tel" class="input" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" class="input" autocomplete="email" required>
+        </div>
+      </div>
+      <div class="row-2" id="erecept">
+        <div class="field">
+          <label for="f-rc">Rodné číslo <small>(bez lomky)</small></label>
+          <input id="f-rc" name="rodne_cislo" class="input" inputmode="numeric" maxlength="11" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="f-liek">Názov lieku a sila</label>
+          <input id="f-liek" name="liek" class="input" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-sprava">Správa <small>(nepovinné pri eRecepte)</small></label>
+        <textarea id="f-sprava" name="sprava" class="input" maxlength="2000"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Nevypĺňajte <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" id="f-gdpr" required> <span>Súhlasím so spracovaním údajov na vybavenie správy podľa <a class="link" href="ochrana-osobnych-udajov.html">zásad ochrany osobných údajov</a>.</span></label>
+      <div><button type="submit" class="btn btn--primary" id="sendBtn">Odoslať správu</button></div>
+      <p class="form-help" id="formHelp" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <p class="footer__close">Mnoheľova 2, prvé poschodie.<span>Pondelok až piatok, 07:00 až 14:30.</span></p>
+      <div class="footer__act">
+        <a class="btn" href="objednanie.html">Objednať sa online</a>
+        <a class="btn" href="tel:+421911564593">0911 564 593</a>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <div>
+        <p>Prevádzkovateľ: Medical center s.r.o., Reinerova 4624/8, 058 01 Poprad, Spišská Sobota, IČO 36512192.</p>
+        <p>Sami používame iba nevyhnutné cookies, vložená mapa Google môže ukladať vlastné.</p>
+        <p data-credits>Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Krankenhaus_002_2015_03_24.jpg">Friedrich Haag</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
+      </div>
+      <nav class="footer__links" aria-label="Ďalšie odkazy">
+        <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn" href="tel:+421911564593">Zavolať</a>
+  <a class="btn btn--primary" href="objednanie.html">Objednať sa</a>
+</div>
+
+<script>
+/* Hero dot field: dots on the 24px grid sink toward the cursor, as if into a hole */
+(function () {
+  var hero = document.querySelector(".hero");
+  if (!hero || !window.HTMLCanvasElement) return;
+  var cv = document.createElement("canvas");
+  cv.className = "hero__dots"; cv.setAttribute("aria-hidden", "true");
+  var ctx = cv.getContext("2d"); if (!ctx) return;
+  hero.insertBefore(cv, hero.firstChild);
+  hero.classList.add("has-dots");
+
+  var STEP = 24, R0 = 1.25, RADIUS = 108, PULL = 0.5;
+  var probe = document.createElement("span");
+  probe.style.cssText = "position:absolute;visibility:hidden;color:var(--color-dot-hero)";
+  hero.appendChild(probe);
+  var color = getComputedStyle(probe).color; probe.remove();
+
+  var W = 0, H = 0, dpr = 1, dots = [], raf = 0;
+  var mx = -1e4, my = -1e4, active = false, glow = 0;
+
+  function build() {
+    var r = hero.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    for (var y = 1.2; y < H + STEP; y += STEP)
+      for (var x = 1.2; x < W + STEP; x += STEP) dots.push({ hx: x, hy: y, x: x, y: y, s: 1 });
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i], r = R0 * d.s;
+      if (r < 0.15) continue;
+      ctx.moveTo(d.x + r, d.y);
+      ctx.arc(d.x, d.y, r, 0, 6.2832);
+    }
+    ctx.fill();
+  }
+
+  function tick() {
+    raf = 0;
+    glow += ((active ? 1 : 0) - glow) * 0.08;
+    var moving = Math.abs((active ? 1 : 0) - glow) > 0.002;
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i], tx = d.hx, ty = d.hy, ts = 1;
+      var dx = mx - d.hx, dy = my - d.hy, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < RADIUS) {
+        var t = (1 - dist / RADIUS) * glow;        // 0 at rim, 1 at centre
+        var k = PULL * t * t * (3 - 2 * t);         // smooth pull toward the hole
+        tx += dx * k; ty += dy * k;
+        ts = 1 + 0.35 * Math.sin(t * Math.PI) - 0.9 * t * t * t; // swell on the slope, vanish at the bottom
+      }
+      d.x += (tx - d.x) * 0.14; d.y += (ty - d.y) * 0.14; d.s += (ts - d.s) * 0.14;
+      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05 || Math.abs(ts - d.s) > 0.005) moving = true;
+    }
+    draw();
+    if (moving) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  hero.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var r = hero.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top; active = true; kick();
+  });
+  hero.addEventListener("pointerleave", function () { active = false; kick(); });
+
+  var rt; function onResize() { clearTimeout(rt); rt = setTimeout(build, 120); }
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(hero); else window.addEventListener("resize", onResize);
+  build();
+})();
+</script>
+<script>
+(function () {
+  var U = window.URO || {};
+  var $ = function (id) { return document.getElementById(id); };
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function toMin(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+  var DOWS = ["nedeľa", "pondelok", "utorok", "streda", "štvrtok", "piatok", "sobota"];
+  var KDY = ["v nedeľu", "v pondelok", "v utorok", "v stredu", "vo štvrtok", "v piatok", "v sobotu"];
+  var MON = ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"];
+  var OPEN = U.OPEN || {};
+
+  // Mobilné menu
+  var mb = $("menuBtn"), mm = $("mobileMenu");
+  function setMenu(o) { mm.hidden = !o; mb.setAttribute("aria-expanded", o ? "true" : "false"); mb.textContent = o ? "Zavrieť" : "Menu"; }
+  mb.addEventListener("click", function () { setMenu(mm.hidden); });
+  mm.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+
+  // Štátne sviatky SR (rovnaký zoznam ako v admin.js): pevné dátumy, Veľký piatok a Veľkonočný pondelok
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, mm = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * mm + 114) / 31), da = ((h + l - 7 * mm + 114) % 31) + 1;
+    return new Date(y, mo - 1, da);
+  }
+  var HOL = { "01-01": "Deň vzniku SR", "01-06": "Zjavenie Pána", "05-01": "Sviatok práce", "05-08": "Deň víťazstva nad fašizmom", "07-05": "Sviatok sv. Cyrila a Metoda", "08-29": "Výročie SNP", "09-15": "Sedembolestná Panna Mária", "11-01": "Sviatok všetkých svätých", "12-24": "Štedrý deň", "12-25": "Prvý sviatok vianočný", "12-26": "Druhý sviatok vianočný" };
+  function holiday(x) {
+    var md = pad(x.getMonth() + 1) + "-" + pad(x.getDate());
+    // v roku 2026 nie sú 8. máj a 15. september dňami pracovného pokoja
+    if (HOL[md] && !(x.getFullYear() === 2026 && (md === "05-08" || md === "09-15"))) return HOL[md];
+    var diff = Math.round((new Date(x.getFullYear(), x.getMonth(), x.getDate()) - easter(x.getFullYear())) / 86400000);
+    return diff === -2 ? "Veľký piatok" : diff === 1 ? "Veľkonočný pondelok" : "";
+  }
+  function openOn(x) { return holiday(x) ? null : OPEN[x.getDay()]; }
+
+  // Dnešný deň: veko, štítok a pečiatka (?t=2026-12-07T10:15 v adrese ukáže zadaný čas, na kontrolu)
+  (function () {
+    var FAKE = /[?&]t=([^&]+)/.exec(location.search);
+    var now = FAKE ? new Date(decodeURIComponent(FAKE[1])) : new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+    var open = openOn(now), hol = holiday(now), status = $("status");
+    function nextOpen() {
+      var n = 1, x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      while (!openOn(x) && n < 14) { n++; x.setDate(x.getDate() + 1); }
+      return (n === 1 ? "zajtra" : KDY[x.getDay()] + " " + x.getDate() + ". " + MON[x.getMonth()]) + " od " + (openOn(x) || ["07:00"])[0];
+    }
+    var lid = document.querySelector('.lid[data-dow="' + d + '"]'); if (lid && open) lid.classList.add("is-today");
+    $("dayTitle").textContent = DOWS[d].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + now.getDate() + ". " + MON[now.getMonth()];
+    $("dayNow").textContent = open ? pad(now.getHours()) + ":" + pad(now.getMinutes()) : "neordinujeme";
+    var items = Array.prototype.slice.call($("dayList").children);
+    if (!open) {
+      items.forEach(function (li) { li.classList.add("is-past"); });
+      status.classList.add("is-closed");
+      status.innerHTML = "<span><b>Dnes neordinujeme" + (hol ? " (" + hol + ")" : "") + ".</b> Ordinujeme " + nextOpen() + ".</span>";
+      return;
+    }
+    var starts = items.map(function (li) { return toMin(li.getAttribute("data-from")); });
+    var ends = items.map(function (li) { return toMin(li.getAttribute("data-to")); });
+    var cur = -1;
+    for (var i = 0; i < items.length; i++) if (m >= starts[i] && m < ends[i]) cur = i;
+    items.forEach(function (li, i) { if (m >= ends[i]) li.classList.add("is-past"); });
+    if (cur > -1) {
+      items[cur].classList.add("is-now");
+      var s = document.createElement("span"); s.className = "stamp"; s.textContent = "teraz " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+      items[cur].appendChild(s);
+      status.textContent = "Teraz ordinujeme, do " + open[1];
+    } else if (m < starts[0]) {
+      status.classList.add("is-closed"); status.textContent = "Dnes ordinujeme od " + open[0];
+    } else {
+      status.classList.add("is-closed"); status.textContent = "Na dnes sme skončili, " + nextOpen();
+    }
+  })();
+
+  // Prepínač prístrojov (bez skriptu sú viditeľné všetky)
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    function select(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === "Home") n = tabs[0];
+        if (e.key === "End") n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); select(n, true); }
+      });
+    });
+    if (tabs.length) select(tabs[0]);
+  })();
+
+  // Oznam z administrácie (dovolenka.html)
+  (function () {
+    if (!U.SUPABASE_URL || !U.SUPABASE_KEY) return;
+    fetch(U.SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/get_notice", { method: "POST", headers: { "Content-Type": "application/json", "apikey": U.SUPABASE_KEY }, body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (n) {
+        if (!n || !n.active || !(n.line1 || n.line2)) return;
+        $("noticeL1").textContent = n.line1 || ""; $("noticeL2").textContent = n.line2 || "";
+        $("notice").hidden = false;
+      }).catch(function () {});
+  })();
+
+  // Formulár: eRecept polia a odoslanie
+  (function () {
+    var form = $("msgForm"), tema = $("f-tema"), box = $("erecept"), help = $("formHelp"), btn = $("sendBtn");
+    var rc = $("f-rc"), liek = $("f-liek");
+    function sync() { var on = tema.value === "Objednanie eReceptu"; box.hidden = !on; rc.required = on; liek.required = on; }
+    tema.addEventListener("change", sync); sync();
+    function say(kind, text) { help.className = "form-help" + (kind ? " is-" + kind : ""); help.textContent = text; }
+    form.addEventListener("input", function (e) { if (e.target.removeAttribute) e.target.removeAttribute("aria-invalid"); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.web.value) return;
+      var bad = Array.prototype.filter.call(form.querySelectorAll("[required]"), function (f) { return !f.closest("[hidden]") && (f.type === "checkbox" ? !f.checked : !f.value.trim()); });
+      if (!bad.length && !$("f-email").checkValidity()) bad = [$("f-email")];
+      if (!bad.length && !box.hidden && !/^\d{9,10}$/.test(rc.value.replace(/[\s\/]/g, ""))) bad = [rc];
+      if (!bad.length && box.hidden && !$("f-sprava").value.trim()) bad = [$("f-sprava")];
+      if (bad.length) {
+        bad[0].setAttribute("aria-invalid", "true"); bad[0].focus();
+        say("err", bad[0].type === "checkbox" ? "Na odoslanie potrebujeme váš súhlas so spracovaním údajov." : bad[0] === rc ? "Rodné číslo má 9 alebo 10 číslic, bez lomky." : "Doplňte, prosím, označené pole.");
+        return;
+      }
+      if (!U.CONTACT_ENABLED || !U.SUPABASE_URL) { say("", "Nič sa neodoslalo: formulár zatiaľ nie je pripojený. Zavolajte nám na 0911 564 593."); return; }
+      btn.disabled = true; btn.setAttribute("aria-busy", "true");
+      var data = {}; new FormData(form).forEach(function (v, k) { data[k] = v; });
+      fetch(U.SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/contact", { method: "POST", headers: { "Content-Type": "application/json", "apikey": U.SUPABASE_KEY }, body: JSON.stringify(data) })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          form.reset(); sync(); say("ok", "Správa odišla do ambulancie. Ozveme sa vám na " + data.email + ".");
+        })
+        .catch(function () { say("err", "Správu sa nepodarilo odoslať. Skúste to o chvíľu znova alebo zavolajte na 0911 564 593."); })
+        .then(function () { btn.disabled = false; btn.removeAttribute("aria-busy"); });
+    });
+  })();
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

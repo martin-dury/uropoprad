@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rezervácie, administrácia</title>
+<meta name="description" content="Prehľad objednaných pacientov na deň, pridanie a zrušenie termínu. Iba pre personál ambulancie.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+<script src="config.js"></script>
+</head>
+<body class="admin">
+<a class="skip" href="#main">Preskočiť na obsah</a>
+
+<header class="abar">
+  <div class="container">
+    <a class="brand" href="index.html"><b>MUDr. Ján Vasiľ</b><span>Administrácia ambulancie</span></a>
+    <nav class="atabs" aria-label="Administrácia">
+      <a href="rezervacie.html" aria-current="page">Rezervácie</a>
+      <a href="pacienti.html">Pacienti</a>
+      <a href="dovolenka.html">Dovolenka a oznam</a>
+    </nav>
+    <div class="who" id="who" hidden><span id="whoEmail"></span><button type="button" class="btn btn--sm" id="logoutBtn">Odhlásiť</button></div>
+  </div>
+</header>
+
+<main class="amain" id="main">
+  <div class="container">
+    <div class="ahead">
+      <div>
+        <h1>Rezervácie</h1>
+        <p>Objednaní pacienti na vybraný deň. Termín z telefónu pridáte pri voľnom čase.</p>
+      </div>
+    </div>
+
+    <section class="panel-a login" id="loginCard" aria-labelledby="loginH">
+      <h2 id="loginH">Prihlásenie</h2>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Heslo</label><input class="input" id="l-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--primary" id="loginBtn" type="submit">Prihlásiť sa</button>
+      </form>
+      <div id="loginMsg"></div>
+    </section>
+
+    <section class="panel-a" id="app" hidden aria-labelledby="dayTitle">
+      <h2 class="daybar__title" id="dayTitle" aria-live="polite"></h2>
+      <div class="daybar">
+        <button type="button" class="btn btn--sm" id="prevDay" aria-label="Predchádzajúci deň">Späť</button>
+        <button type="button" class="btn btn--sm" id="todayBtn">Dnes</button>
+        <button type="button" class="btn btn--sm" id="nextDay" aria-label="Nasledujúci deň">Ďalej</button>
+        <label class="visually-hidden" for="dayPick">Vybrať deň</label>
+        <input class="input" type="date" id="dayPick">
+        <label class="tog"><input type="checkbox" id="showFree" checked> Zobraziť voľné časy</label>
+        <button type="button" class="btn btn--sm" id="printBtn">Vytlačiť</button>
+      </div>
+      <p class="daysum" id="daySum"></p>
+      <div id="dayMsg"></div>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer footer--slim">
+  <div class="container"><p class="footer__legal">Administrácia je iba pre personál ambulancie. Prehľad sa obnovuje každú minútu, po 30 minútach nečinnosti vás odhlási.</p></div>
+</footer>
+
+<script src="admin.js"></script>
+<script>
+(function () {
+  var A = window.Admin, $ = A.$, esc = A.esc, U = window.URO;
+  var day = A.ymd(new Date()), data = null, openAt = null;
+  try { $("showFree").checked = localStorage.getItem("uro_show_free") !== "0"; } catch (e) {}
+
+  function visitsAt(t) {
+    var m = A.toMin(t);
+    return U.VISITS.filter(function (v) { return m >= A.toMin(v.from) && m + v.step <= A.toMin(v.to) && (m - A.toMin(v.from)) % v.step === 0; });
+  }
+  function grid(s) {
+    var dow = A.parseYmd(s).getDay();
+    if (U.BOOK_DAYS.indexOf(dow) < 0 || A.isHoliday(s)) return [];
+    var set = {};
+    U.VISITS.forEach(function (v) { for (var m = A.toMin(v.from); m + v.step <= A.toMin(v.to); m += v.step) set[A.fromMin(m)] = 1; });
+    return Object.keys(set).sort();
+  }
+  function blockedReason(t) {
+    var k = day + " " + t, hit = null;
+    (data && data.blocked || []).forEach(function (b) { if (k >= b.from && k < b.to) hit = b; });
+    return hit ? (hit.reason || "Zablokované") : null;
+  }
+
+  function setDay(s) {
+    day = s; openAt = null; $("dayPick").value = s;
+    $("dayTitle").textContent = A.niceDow(s) + (s === A.ymd(new Date()) ? ", dnes" : "");
+    load();
+  }
+  function load() {
+    A.msg("dayMsg");
+    A.rpc("admin_list_appointments", { p_day: day }).then(function (res) { data = res || { appointments: [], blocked: [] }; render(); })
+      .catch(function (e) { A.handleErr(e, "dayMsg"); });
+  }
+
+  function render() {
+    var appts = data.appointments || [], byTime = {};
+    appts.forEach(function (a) { byTime[a.time] = a; });
+    var times = grid(day);
+    appts.forEach(function (a) { if (times.indexOf(a.time) < 0) times.push(a.time); });
+    times.sort();
+    var showFree = $("showFree").checked, now = A.nowKey();
+    var dow = A.parseYmd(day).getDay();
+    var closed = U.BOOK_DAYS.indexOf(dow) < 0 ? "Víkend, online objednávanie je zatvorené." : (A.isHoliday(day) ? "Štátny sviatok, online objednávanie je zatvorené." : "");
+    var free = 0;
+
+    var html = times.map(function (t) {
+      var a = byTime[t], past = (day + " " + t) < now, cls = past ? " is-past" : "";
+      if (a) {
+        return '<li class="' + cls + '"><time>' + esc(t) + '</time><div class="who-b"><b>' + esc(a.full_name) + '</b><span class="tag tag--visit">' + esc(a.reason) + "</span>" +
+          (a.source === "telefon" ? '<span class="tag">telefonicky</span>' : "") +
+          '<div><a href="tel:' + esc(a.phone) + '">' + esc(a.phone) + "</a>" + (a.email ? ', <a href="mailto:' + esc(a.email) + '">' + esc(a.email) + "</a>" : "") + "</div>" +
+          (a.note ? "<div>Poznámka: " + esc(a.note) + "</div>" : "") +
+          "<div>Objednané " + esc(a.created) + "</div></div>" +
+          '<div class="btns"><button type="button" class="btn btn--sm btn--danger" data-cancel="' + esc(a.id) + '" aria-label="Zrušiť termín ' + esc(t) + ", " + esc(a.full_name) + '">Zrušiť termín</button></div></li>';
+      }
+      var br = blockedReason(t);
+      if (br) return showFree ? '<li class="is-block' + cls + '"><time>' + esc(t) + '</time><div class="who-b">' + esc(br) + "</div><div></div></li>" : "";
+      if (!past) free++;
+      if (!showFree && openAt !== t) return "";
+      var row = '<li class="is-free' + cls + '"><time>' + esc(t) + '</time><div class="who-b">Voľné</div>' +
+        '<div class="btns">' + (past ? "" : '<button type="button" class="btn btn--sm" data-add="' + esc(t) + '" aria-expanded="' + (openAt === t) + '">Pridať pacienta</button>') + "</div>";
+      if (openAt === t) row += formHtml(t);
+      return row + "</li>";
+    }).join("");
+
+    $("daySum").textContent = closed || ("Objednaných " + appts.length + ", voľných " + free);
+    $("list").innerHTML = html ? '<ul class="times">' + html + "</ul>" : '<div class="empty">' + (closed || "Na tento deň nie sú žiadne termíny.") + "</div>";
+    if (openAt) { var f = $("f-name"); if (f) f.focus(); }
+  }
+
+  function formHtml(t) {
+    var vs = visitsAt(t);
+    return '<form class="addform" id="addForm" data-time="' + esc(t) + '" novalidate>' +
+      '<div class="row2"><div class="field"><label for="f-name">Meno a priezvisko</label><input class="input" id="f-name" autocomplete="off" required></div>' +
+      '<div class="field"><label for="f-phone">Telefón</label><input class="input" id="f-phone" type="tel" inputmode="tel" autocomplete="off" required></div></div>' +
+      '<div class="row2"><div class="field"><label for="f-visit">Typ návštevy</label><select class="input" id="f-visit">' +
+      vs.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.name) + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field"><label for="f-email">E-mail <small>nepovinné</small></label><input class="input" id="f-email" type="email" autocomplete="off"></div></div>' +
+      '<div class="field"><label for="f-note">Poznámka <small>nepovinné</small></label><input class="input" id="f-note" autocomplete="off"></div>' +
+      '<label class="consent"><input type="checkbox" id="f-list"><span>Pridať aj do zoznamu pacientov, aby sa nabudúce mohol objednať online</span></label>' +
+      '<div class="btns"><button type="submit" class="btn btn--primary btn--sm" id="addSave">Uložiť termín ' + esc(t) + '</button><button type="button" class="btn btn--sm" data-close="1">Zrušiť</button></div>' +
+      '<div id="addMsg"></div></form>';
+  }
+
+  $("list").addEventListener("click", function (e) {
+    var add = e.target.closest("[data-add]");
+    if (add) { var t = add.getAttribute("data-add"); openAt = openAt === t ? null : t; render(); return; }
+    if (e.target.closest("[data-close]")) { var was = openAt; openAt = null; render(); var b = document.querySelector('[data-add="' + was + '"]'); if (b) b.focus(); return; }
+    var c = e.target.closest("[data-cancel]");
+    if (c) A.confirmTwice(c, "Naozaj zrušiť?", function () {
+      A.busy(c, "Ruším");
+      A.rpc("admin_cancel_appointment", { p_id: c.getAttribute("data-cancel") }).then(load).catch(function (err) { A.handleErr(err, "dayMsg"); });
+    });
+  });
+
+  $("list").addEventListener("submit", function (e) {
+    if (e.target.id !== "addForm") return;
+    e.preventDefault(); A.msg("addMsg");
+    var t = e.target.getAttribute("data-time"), name = $("f-name").value.trim(), phone = $("f-phone").value.trim();
+    if (name.length < 3) { A.msg("addMsg", "err", "Doplňte meno a priezvisko."); $("f-name").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 9) { A.msg("addMsg", "err", "Skontrolujte telefónne číslo."); $("f-phone").focus(); return; }
+    var btn = $("addSave"); A.busy(btn, "Ukladám");
+    var addToList = $("f-list").checked;
+    A.rpc("admin_add_appointment", { p_slot: day + " " + t, p_visit: $("f-visit").value, p_full_name: name, p_phone: phone, p_email: $("f-email").value.trim() || null, p_note: $("f-note").value.trim() || null })
+      .then(function () { return addToList ? A.rpc("admin_add_patient", { p_phone: phone, p_full_name: name, p_note: null }) : null; })
+      .then(function () { openAt = null; load(); })
+      .catch(function (err) {
+        var m = String(err.message);
+        if (m.indexOf("SLOT_TAKEN") > -1) { A.msg("addMsg", "err", "Tento čas si medzitým niekto rezervoval."); load(); }
+        else A.handleErr(err, "addMsg");
+        A.idle(btn);
+      });
+  });
+
+  $("prevDay").addEventListener("click", function () { setDay(A.addDays(day, -1)); });
+  $("nextDay").addEventListener("click", function () { setDay(A.addDays(day, 1)); });
+  $("todayBtn").addEventListener("click", function () { setDay(A.ymd(new Date())); });
+  $("dayPick").addEventListener("change", function () { if ($("dayPick").value) setDay($("dayPick").value); });
+  $("showFree").addEventListener("change", function () { try { localStorage.setItem("uro_show_free", $("showFree").checked ? "1" : "0"); } catch (e) {} render(); });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  setInterval(function () { if (!$("app").hidden && !openAt && document.visibilityState === "visible") load(); }, 60000);
+
+  A.start(function () { setDay(day); });
+})();
+</script>
+</body>
+</html>

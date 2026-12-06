@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovolenka a oznam, administrácia</title>
+<meta name="description" content="Blokovanie termínov počas dovolenky a oznam na webe. Iba pre personál ambulancie.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="admin.css">
+<script src="config.js"></script>
+</head>
+<body class="admin">
+<a class="skip" href="#main">Preskočiť na obsah</a>
+
+<header class="abar">
+  <div class="container">
+    <a class="brand" href="index.html"><b>MUDr. Ján Vasiľ</b><span>Administrácia ambulancie</span></a>
+    <nav class="atabs" aria-label="Administrácia">
+      <a href="rezervacie.html">Rezervácie</a>
+      <a href="pacienti.html">Pacienti</a>
+      <a href="dovolenka.html" aria-current="page">Dovolenka a oznam</a>
+    </nav>
+    <div class="who" id="who" hidden><span id="whoEmail"></span><button type="button" class="btn btn--sm" id="logoutBtn">Odhlásiť</button></div>
+  </div>
+</header>
+
+<main class="amain" id="main">
+  <div class="container">
+    <div class="ahead">
+      <div>
+        <h1>Dovolenka a oznam</h1>
+        <p>Zablokované dni sa na webe nedajú objednať. Oznam sa zobrazí v pruhu navrchu úvodnej stránky.</p>
+      </div>
+    </div>
+
+    <section class="panel-a login" id="loginCard" aria-labelledby="loginH">
+      <h2 id="loginH">Prihlásenie</h2>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="l-email">E-mail</label><input class="input" id="l-email" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="l-pass">Heslo</label><input class="input" id="l-pass" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn--primary" id="loginBtn" type="submit">Prihlásiť sa</button>
+      </form>
+      <div id="loginMsg"></div>
+    </section>
+
+    <div id="app" hidden>
+      <div class="agrid">
+        <section class="panel-a" aria-labelledby="blockH">
+          <h2 id="blockH">Zablokovať termíny</h2>
+          <form id="blockForm" class="stack" novalidate>
+            <div class="seg" role="radiogroup" aria-label="Rozsah">
+              <label><input type="radio" name="mode" value="days" checked><span>Celé dni</span></label>
+              <label><input type="radio" name="mode" value="part"><span>Časť dňa</span></label>
+            </div>
+            <div class="row2" id="daysRow">
+              <div class="field"><label for="b-od">Od dňa</label><input class="input" type="date" id="b-od"></div>
+              <div class="field"><label for="b-do">Do dňa, vrátane</label><input class="input" type="date" id="b-do"></div>
+            </div>
+            <div class="row3" id="partRow" hidden>
+              <div class="field"><label for="b-den">Deň</label><input class="input" type="date" id="b-den"></div>
+              <div class="field"><label for="b-cod">Od</label><input class="input" type="time" id="b-cod" value="08:00" step="900"></div>
+              <div class="field"><label for="b-cdo">Do</label><input class="input" type="time" id="b-cdo" value="10:00" step="900"></div>
+            </div>
+            <div class="field">
+              <label for="b-dovod">Dôvod <small>nepovinné, pacienti ho nevidia</small></label>
+              <input class="input" id="b-dovod" autocomplete="off">
+              <div class="chips" id="reasonChips">
+                <button type="button" class="chip">Dovolenka</button>
+                <button type="button" class="chip">Školenie</button>
+                <button type="button" class="chip">Lekár neordinuje</button>
+              </div>
+            </div>
+            <p class="preview" id="preview" aria-live="polite"></p>
+            <div class="btns"><button class="btn btn--primary" id="addBtn" type="submit">Zablokovať</button></div>
+          </form>
+          <div id="addMsg"></div>
+        </section>
+
+        <section class="panel-a" aria-labelledby="noticeH">
+          <h2 id="noticeH">Oznam na webe</h2>
+          <form id="noticeForm" class="stack" novalidate>
+            <div class="seg" role="radiogroup" aria-label="Zobrazenie oznamu">
+              <label><input type="radio" name="nActive" value="1"><span>Zobraziť</span></label>
+              <label><input type="radio" name="nActive" value="0" checked><span>Skryť</span></label>
+            </div>
+            <div class="field"><label for="n-l1">Hlavný text</label><input class="input" id="n-l1" maxlength="120" autocomplete="off" placeholder="Od 22. do 31. decembra neordinujeme."></div>
+            <div class="field"><label for="n-l2">Doplňujúci text <small>nepovinné</small></label><input class="input" id="n-l2" maxlength="160" autocomplete="off" placeholder="Zastupuje MUDr. ..."></div>
+            <div class="chips" id="nChips">
+              <button type="button" class="chip" data-l1="Dnes neordinujeme." data-l2="">Dnes neordinujeme</button>
+              <button type="button" class="chip" data-l1="Ambulancia je zatvorená z technických dôvodov." data-l2="">Zatvorené</button>
+              <button type="button" class="chip" data-l1="Zmena ordinačných hodín." data-l2="Aktuálne hodiny nájdete nižšie na stránke.">Zmena hodín</button>
+            </div>
+            <div class="field">
+              <span>Ako to uvidia pacienti</span>
+              <div class="notice-prev" id="nPrev"></div>
+            </div>
+            <div class="btns"><button class="btn" id="noticeBtn" type="submit">Uložiť oznam</button></div>
+          </form>
+          <div id="noticeMsg"></div>
+        </section>
+      </div>
+
+      <section class="panel-a" aria-labelledby="listH" style="margin-top: var(--space-lg);">
+        <h2 id="listH">Naplánované blokácie</h2>
+        <div id="listMsg"></div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--slim">
+  <div class="container"><p class="footer__legal">Administrácia je iba pre personál ambulancie. Po 30 minútach nečinnosti vás odhlási.</p></div>
+</footer>
+
+<script src="admin.js"></script>
+<script>
+(function () {
+  var A = window.Admin, $ = A.$, esc = A.esc;
+  var today = A.ymd(new Date());
+  ["b-od", "b-do", "b-den"].forEach(function (id) { $(id).min = today; $(id).value = today; });
+
+  /* ---------- Blokácie ---------- */
+  function mode() { return document.querySelector('input[name="mode"]:checked').value; }
+  document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+    r.addEventListener("change", function () { $("daysRow").hidden = mode() !== "days"; $("partRow").hidden = mode() !== "part"; updatePreview(); });
+  });
+  $("reasonChips").addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) { $("b-dovod").value = c.textContent; $("b-dovod").focus(); } });
+  $("b-od").addEventListener("change", function () { if ($("b-do").value < $("b-od").value) $("b-do").value = $("b-od").value; $("b-do").min = $("b-od").value; updatePreview(); });
+  ["b-do", "b-den", "b-cod", "b-cdo"].forEach(function (id) { $(id).addEventListener("input", updatePreview); });
+
+  function range() {
+    if (mode() === "days") {
+      var a = $("b-od").value, b = $("b-do").value;
+      if (!a || !b || b < a) return null;
+      return { from: a + " 00:00", to: A.addDays(b, 1) + " 00:00", text: a === b ? "celý deň " + A.nice(a) : "od " + A.nice(a) + " do " + A.nice(b) + " vrátane" };
+    }
+    var d = $("b-den").value, f = $("b-cod").value, t = $("b-cdo").value;
+    if (!d || !f || !t || t <= f) return null;
+    return { from: d + " " + f, to: d + " " + t, text: A.nice(d) + " od " + f + " do " + t };
+  }
+  function updatePreview() {
+    var r = range();
+    $("preview").innerHTML = r ? "Zablokuje sa " + "<strong>" + esc(r.text) + "</strong>." : "Skontrolujte dátumy, koniec musí byť po začiatku.";
+    $("addBtn").disabled = !r;
+  }
+  updatePreview();
+
+  $("blockForm").addEventListener("submit", function (e) {
+    e.preventDefault(); A.msg("addMsg");
+    var r = range(); if (!r) return;
+    var btn = $("addBtn"); A.busy(btn, "Ukladám");
+    A.rpc("admin_add_block", { p_from: r.from, p_to: r.to, p_reason: $("b-dovod").value.trim() || null })
+      .then(function (res) {
+        var c = (res && res.conflicts) || [];
+        var html = '<div class="msg is-ok" role="status">Hotovo, zablokované ' + esc(r.text) + ".</div>";
+        if (c.length) {
+          html += '<div class="msg is-warn" role="alert"><strong>V tomto čase ' + (c.length === 1 ? "je už objednaný 1 pacient" : "sú už objednaní pacienti (" + c.length + ")") + ".</strong> Ich termín ostáva platný. Zavolajte im a dohodnite iný termín:<ul>" +
+            c.map(function (x) { return "<li>" + esc(x.termin) + ", " + esc(x.meno) + ', <a href="tel:' + esc(x.telefon) + '">' + esc(x.telefon) + "</a></li>"; }).join("") + "</ul></div>";
+        }
+        $("addMsg").innerHTML = html;
+        loadList();
+      })
+      .catch(function (err) { A.handleErr(err, "addMsg"); })
+      .then(function () { A.idle(btn); updatePreview(); });
+  });
+
+  function describe(b) {
+    var fd = b.od.slice(0, 10), ft = b.od.slice(11), td = b["do"].slice(0, 10), tt = b["do"].slice(11);
+    if (ft === "00:00" && tt === "00:00") {
+      var last = A.addDays(td, -1);
+      return last === fd ? A.nice(fd) + ", celý deň" : "Od " + A.nice(fd) + " do " + A.nice(last);
+    }
+    if (fd === td) return A.nice(fd) + ", od " + ft + " do " + tt;
+    return "Od " + A.nice(fd) + " " + ft + " do " + A.nice(td) + " " + tt;
+  }
+  function loadList() {
+    A.rpc("admin_list_blocks").then(function (rows) {
+      rows = rows || [];
+      if (!rows.length) { $("list").innerHTML = '<div class="empty">Zatiaľ nie sú naplánované žiadne blokácie.</div>'; return; }
+      var now = A.nowKey();
+      $("list").innerHTML = '<ul class="alist">' + rows.map(function (b) {
+        var running = b.od <= now;
+        return '<li><div><b>' + esc(describe(b)) + "</b>" + (running ? ' <span class="count">prebieha</span>' : "") + '<div class="sub">' + esc(b.reason || "Bez dôvodu") + "</div></div>" +
+          '<button type="button" class="btn btn--sm btn--danger" data-id="' + esc(b.id) + '">Zrušiť blokáciu</button></li>';
+      }).join("") + "</ul>";
+    }).catch(function (err) { A.handleErr(err, "listMsg"); });
+  }
+  $("list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-id]"); if (!b) return;
+    A.confirmTwice(b, "Naozaj zrušiť?", function () {
+      A.busy(b, "Ruším");
+      A.rpc("admin_delete_block", { p_id: b.getAttribute("data-id") }).then(loadList).catch(function (err) { A.handleErr(err, "listMsg"); });
+    });
+  });
+
+  /* ---------- Oznam (ukladá sa v Supabase, tabuľka notice) ---------- */
+  var radios = document.querySelectorAll('input[name="nActive"]');
+  function active() { return document.querySelector('input[name="nActive"]:checked').value === "1"; }
+  function prev() {
+    var box = $("nPrev"), l1 = $("n-l1").value.trim(), l2 = $("n-l2").value.trim();
+    box.innerHTML = "";
+    if (!active() || !(l1 || l2)) { box.className = "notice-prev is-off"; box.textContent = "Oznam sa na webe nezobrazuje."; return; }
+    box.className = "notice-prev";
+    var a = document.createElement("strong"); a.textContent = l1; box.appendChild(a);
+    if (l2) { var b = document.createElement("span"); b.textContent = l2; box.appendChild(b); }
+  }
+  ["n-l1", "n-l2"].forEach(function (id) { $(id).addEventListener("input", prev); });
+  radios.forEach(function (r) { r.addEventListener("change", prev); });
+  $("nChips").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    $("n-l1").value = c.getAttribute("data-l1"); $("n-l2").value = c.getAttribute("data-l2");
+    radios.forEach(function (r) { r.checked = r.value === "1"; }); prev();
+  });
+  function loadNotice() {
+    A.publicRpc("get_notice").then(function (n) {
+      n = n || {};
+      radios.forEach(function (r) { r.checked = (r.value === "1") === !!n.active; });
+      $("n-l1").value = n.line1 || ""; $("n-l2").value = n.line2 || ""; prev();
+    }).catch(function () { prev(); });
+  }
+  $("noticeForm").addEventListener("submit", function (e) {
+    e.preventDefault(); A.msg("noticeMsg");
+    var d = { p_active: active(), p_line1: $("n-l1").value.trim(), p_line2: $("n-l2").value.trim() };
+    if (d.p_active && !d.p_line1 && !d.p_line2) { A.msg("noticeMsg", "err", "Doplňte text oznamu alebo ho skryte."); $("n-l1").focus(); return; }
+    var btn = $("noticeBtn"); A.busy(btn, "Ukladám");
+    A.rpc("admin_set_notice", d)
+      .then(function () { A.msg("noticeMsg", "ok", d.p_active ? "Uložené. Oznam je na webe." : "Uložené. Oznam je skrytý."); })
+      .catch(function (err) { A.handleErr(err, "noticeMsg"); })
+      .then(function () { A.idle(btn); });
+  });
+  prev();
+
+  A.start(function () { loadList(); loadNotice(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objednanie termínu, urológia MUDr. Ján Vasiľ, Poprad</title>
+<meta name="description" content="Online objednanie na preventívnu prehliadku, kontrolu alebo výsledky v urologickej ambulancii MUDr. Jána Vasiľa v Poprade. Pre pacientov ambulancie.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#booker">Preskočiť na objednanie</a>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Urologická ambulancia MUDr. Ján Vasiľ, úvod">
+      <b>MUDr. Ján Vasiľ</b>
+      <span>Urologická ambulancia, Poprad</span>
+    </a>
+    <nav class="nav__links" aria-label="Hlavné menu">
+      <a href="index.html#hodiny">Hodiny a adresa</a>
+      <a href="index.html#objednanie">Ako sa objednať</a>
+      <a href="index.html#napiste">eRecept</a>
+      <a class="btn" href="tel:+421911564593">0911 564 593</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobilné menu">
+      <a href="index.html">Úvod</a>
+      <a href="index.html#hodiny">Hodiny a adresa</a>
+      <a href="index.html#napiste">eRecept a otázky</a>
+      <a href="tel:+421911564593">Zavolať 0911 564 593</a>
+    </nav>
+  </div>
+</header>
+
+<main class="book">
+  <div class="container">
+    <div class="book__head">
+      <h1>Objednanie termínu</h1>
+      <p class="lead">Pre pacientov ambulancie. Overíme vás podľa telefónneho čísla.</p>
+    </div>
+
+    <div class="book__grid">
+      <section class="book__card crop" id="booker" aria-label="Objednávací formulár">
+        <ol class="steps" id="steps" aria-label="Postup objednania">
+          <li class="step is-now" data-step="1">Overenie a typ</li>
+          <li class="step" data-step="2">Deň a čas</li>
+          <li class="step" data-step="3">Vaše údaje</li>
+        </ol>
+
+        <div class="alert" id="alert" role="alert" hidden></div>
+
+        <!-- KROK 1 -->
+        <div class="pane" id="pane1">
+          <h2>Ste naším pacientom?</h2>
+          <p class="pane__sub">Zadajte telefónne číslo, ktoré máme v evidencii ambulancie.</p>
+          <div class="verify">
+            <div class="field">
+              <label for="v-tel">Telefónne číslo</label>
+              <input id="v-tel" class="input" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="v-help">
+            </div>
+            <button type="button" class="btn" id="verifyBtn">Overiť číslo</button>
+          </div>
+          <p class="form-help" id="v-help" aria-live="polite"></p>
+
+          <fieldset class="visits" id="visits" disabled>
+            <legend>S čím prichádzate</legend>
+            <div class="keys" id="visitKeys"></div>
+          </fieldset>
+
+          <div class="note">
+            <p><b>Nový pacient?</b> Z kapacitných dôvodov prijímame nových pacientov len po konzultácii s lekárom. Napíšte na <a class="link" href="mailto:vasil@urologpoprad.sk">vasil@urologpoprad.sk</a>.</p>
+          </div>
+
+          <div class="actions">
+            <span class="actions__hint" id="hint1">Najprv overte telefónne číslo.</span>
+            <button type="button" class="btn btn--primary" id="next1" disabled>Pokračovať</button>
+          </div>
+        </div>
+
+        <!-- KROK 2 -->
+        <div class="pane" id="pane2" hidden>
+          <h2>Vyberte deň a čas</h2>
+          <p class="pane__sub" id="pane2sub">Jeden termín trvá 15 minút.</p>
+          <div class="pick">
+            <div class="cal">
+              <div class="cal__top">
+                <button type="button" class="cal__nav" id="calPrev" aria-label="Predchádzajúci mesiac"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2L2 8l6 6"/></svg></button>
+                <div class="cal__month" id="calMonth" aria-live="polite"></div>
+                <button type="button" class="cal__nav" id="calNext" aria-label="Nasledujúci mesiac"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button>
+              </div>
+              <div class="cal__grid" id="calGrid"></div>
+              <p class="cal__note">Pondelok až piatok. Cez sviatky a dovolenku sa objednať nedá.</p>
+            </div>
+            <div>
+              <div class="slots__head"><b id="slotsDay">Vyberte deň</b><span id="slotsCount"></span></div>
+              <div id="slotsWrap"><p class="empty">V kalendári vyberte deň s voľným termínom.</p></div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn" data-back="1">Späť</button>
+            <span class="actions__hint" id="hint2">Vyberte deň a voľný čas.</span>
+            <button type="button" class="btn btn--primary" id="next2" disabled>Pokračovať</button>
+          </div>
+        </div>
+
+        <!-- KROK 3 -->
+        <div class="pane" id="pane3" hidden>
+          <h2>Vaše údaje</h2>
+          <p class="pane__sub">Na e-mail vám pošleme potvrdenie termínu.</p>
+          <form class="fields" id="bookForm" novalidate>
+            <div class="field">
+              <label for="f-meno">Meno a priezvisko</label>
+              <input id="f-meno" name="name" class="input" autocomplete="name" required>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="f-tel">Telefón <small>(overený)</small></label>
+                <input id="f-tel" class="input" type="tel" readonly>
+              </div>
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input id="f-email" name="email" type="email" class="input" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-note">Poznámka pre lekára <small>(nepovinné)</small></label>
+              <textarea id="f-note" name="note" class="input" maxlength="1000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Nevypĺňajte <input type="text" id="f-hp" tabindex="-1" autocomplete="off"></label></div>
+            <label class="consent"><input type="checkbox" id="f-gdpr" required> <span>Súhlasím so spracovaním údajov na objednanie termínu podľa <a class="link" href="ochrana-osobnych-udajov.html">zásad ochrany osobných údajov</a>.</span></label>
+            <p class="form-help" id="f-help" aria-live="polite"></p>
+          </form>
+          <div class="actions">
+            <button type="button" class="btn" data-back="2">Späť</button>
+            <button type="button" class="btn btn--primary" id="submitBtn">Objednať termín</button>
+          </div>
+        </div>
+
+        <!-- HOTOVO -->
+        <div class="pane" id="paneDone" hidden tabindex="-1">
+          <div class="label done">
+            <div class="label__head"><b>Termín je objednaný</b><span id="doneStamp"></span></div>
+            <dl id="doneBox"></dl>
+            <p class="label__stub">Potvrdenie sme poslali na <span id="doneMail"></span>. Ak nemôžete prísť, zavolajte na <a class="link" href="tel:+421911564593">0911 564 593</a>.</p>
+          </div>
+          <div class="actions actions--start">
+            <a class="btn" id="gcalBtn" href="index.html" target="_blank" rel="noopener">Pridať do Google Kalendára</a>
+            <button type="button" class="btn" id="icsBtn">Iný kalendár</button>
+            <a class="btn" href="index.html">Späť na úvod</a>
+          </div>
+        </div>
+
+        <div class="overlay" id="overlay" hidden role="status" aria-live="assertive">
+          <div class="spinner keep-motion" aria-hidden="true"></div>
+          <b id="ovTitle">Overujeme termín</b>
+        </div>
+      </section>
+
+      <aside class="book__aside" aria-label="Súhrn">
+        <div class="label">
+          <div class="label__head"><b>Váš termín</b><span>15 min</span></div>
+          <dl class="sum" id="sum">
+            <div><dt>Typ</dt><dd id="sumVisit">nevybraný</dd></div>
+            <div><dt>Deň</dt><dd id="sumDate">nevybraný</dd></div>
+            <div><dt>Čas</dt><dd id="sumTime" class="mono">--:--</dd></div>
+          </dl>
+          <p class="label__stub">Poliklinika Adus, 1. poschodie, Mnoheľova 2, Poprad</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--slim">
+  <div class="container">
+    <div class="footer__legal">
+      <div>
+        <p>Urologická ambulancia MUDr. Ján Vasiľ. Prevádzkovateľ: Medical center s.r.o., Reinerova 4624/8, 058 01 Poprad, Spišská Sobota, IČO 36512192.</p>
+      </div>
+      <nav class="footer__links" aria-label="Ďalšie odkazy">
+        <a href="index.html">Úvod</a>
+        <a href="ochrana-osobnych-udajov.html">Ochrana osobných údajov</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var U = window.URO, $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ["január", "február", "marec", "apríl", "máj", "jún", "júl", "august", "september", "október", "november", "december"];
+  var MONTHS_GEN = ["januára", "februára", "marca", "apríla", "mája", "júna", "júla", "augusta", "septembra", "októbra", "novembra", "decembra"];
+  var DOWS = ["nedeľa", "pondelok", "utorok", "streda", "štvrtok", "piatok", "sobota"];
+  var state = { step: 1, phone: null, visit: null, date: null, time: null, viewY: 0, viewM: 0, monthData: {} };
+
+  // Mobilné menu
+  var mb = $("menuBtn"), mm = $("mobileMenu");
+  mb.addEventListener("click", function () { var o = mm.hidden; mm.hidden = !o; mb.setAttribute("aria-expanded", o ? "true" : "false"); mb.textContent = o ? "Zavrieť" : "Menu"; });
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseYmd(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function toMin(t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; }
+  function fromMin(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+  function today0() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function prettyDate(s) { var d = parseYmd(s); return DOWS[d.getDay()] + " " + d.getDate() + ". " + MONTHS_GEN[d.getMonth()]; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function visit() { return U.VISITS.filter(function (v) { return v.id === state.visit; })[0]; }
+
+  /* ---------- Sviatky SR ---------- */
+  function easter(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, mo - 1, da);
+  }
+  var hCache = {};
+  function holidays(y) {
+    if (hCache[y]) return hCache[y];
+    var list = ["01-01", "01-06", "05-01", "07-05", "08-29", "11-01", "12-24", "12-25", "12-26"];
+    if (y !== 2026) list.push("05-08", "09-15");
+    var set = {}; list.forEach(function (md) { set[y + "-" + md] = 1; });
+    var e = easter(y), gf = new Date(e), em = new Date(e); gf.setDate(e.getDate() - 2); em.setDate(e.getDate() + 1);
+    set[ymd(gf)] = 1; set[ymd(em)] = 1;
+    return (hCache[y] = set);
+  }
+  function isOpenDay(d) {
+    var t = today0(), max = new Date(t); max.setDate(t.getDate() + U.DAYS_AHEAD);
+    return d >= t && d <= max && U.BOOK_DAYS.indexOf(d.getDay()) > -1 && !holidays(d.getFullYear())[ymd(d)];
+  }
+  function daySlots() {
+    var v = visit(), out = []; if (!v) return out;
+    for (var m = toMin(v.from); m + v.step <= toMin(v.to); m += v.step) out.push(fromMin(m));
+    return out;
+  }
+  function slotState(s, t, data) {
+    var key = s + " " + t;
+    if (data && data.booked[key]) return "busy";
+    var slot = parseYmd(s); slot.setHours(0, toMin(t), 0, 0);
+    if (slot.getTime() - Date.now() < U.MIN_LEAD_MINUTES * 60000) return "off";
+    if (data) for (var j = 0; j < data.blocked.length; j++) { var b = data.blocked[j]; if (key >= b[0] && key < b[1]) return "off"; }
+    return "free";
+  }
+
+  /* ---------- Supabase ---------- */
+  function rpc(fn, body) {
+    if (!U.SUPABASE_URL || !U.SUPABASE_KEY) return Promise.reject(new Error("NOT_CONFIGURED"));
+    return fetch(U.SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", "apikey": U.SUPABASE_KEY }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (j) { if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("HTTP " + r.status)); return j; }); });
+  }
+  function loadMonth(y, m) {
+    var key = y + "-" + pad(m + 1);
+    if (state.monthData[key]) return Promise.resolve(state.monthData[key]);
+    return rpc("get_slot_status", { p_from: key + "-01", p_to: ymd(new Date(y, m + 1, 0)) }).then(function (j) {
+      var booked = {}; ((j && j.booked) || []).forEach(function (k) { booked[k] = 1; });
+      var data = { booked: booked, blocked: ((j && j.blocked) || []).map(function (b) { return [b.from, b.to]; }) };
+      state.monthData[key] = data; return data;
+    });
+  }
+  function alertBox(html) { var a = $("alert"); a.hidden = !html; a.innerHTML = html || ""; }
+  function notConfigured() { alertBox("Objednávanie zatiaľ nie je pripojené. Objednajte sa, prosím, telefonicky na <a class=\"link\" href=\"tel:+421911564593\">0911 564 593</a>."); }
+
+  /* ---------- Krok 1: overenie a typ ---------- */
+  $("visitKeys").innerHTML = U.VISITS.map(function (v) {
+    return '<label class="key"><input type="radio" name="visit" value="' + v.id + '"><span><b>' + esc(v.name) + "</b><small>" + esc(v.note) + "</small></span></label>";
+  }).join("");
+  function vHelp(kind, text) { var h = $("v-help"); h.className = "form-help" + (kind ? " is-" + kind : ""); h.innerHTML = text; }
+  function doVerify() {
+    var raw = $("v-tel").value.trim(), digits = raw.replace(/[^\d+]/g, "");
+    if (digits.replace(/\D/g, "").length < 9) { $("v-tel").setAttribute("aria-invalid", "true"); vHelp("err", "Zadajte celé telefónne číslo, napríklad 0905 123 456."); $("v-tel").focus(); return; }
+    var btn = $("verifyBtn"); btn.disabled = true; btn.setAttribute("aria-busy", "true"); vHelp("", "Overujeme číslo…");
+    rpc("check_patient", { p_phone: raw }).then(function (ok) {
+      if (ok === true) {
+        state.phone = raw; $("v-tel").removeAttribute("aria-invalid");
+        vHelp("ok", "Číslo je v evidencii ambulancie.");
+        $("visits").disabled = false;
+      } else {
+        state.phone = null; $("visits").disabled = true; $("v-tel").setAttribute("aria-invalid", "true");
+        vHelp("err", "Toto číslo v evidencii nemáme. Skúste číslo, ktoré ste nahlásili v ambulancii, alebo zavolajte na <a class=\"link\" href=\"tel:+421911564593\">0911 564 593</a>.");
+      }
+      updateNav();
+    }).catch(function (e) {
+      if (String(e.message).indexOf("NOT_CONFIGURED") > -1) { vHelp(""); notConfigured(); }
+      else vHelp("err", "Overenie sa nepodarilo. Skúste to znova alebo zavolajte na 0911 564 593.");
+    }).then(function () { btn.disabled = false; btn.removeAttribute("aria-busy"); });
+  }
+  $("verifyBtn").addEventListener("click", doVerify);
+  $("v-tel").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doVerify(); } });
+  $("v-tel").addEventListener("input", function () {
+    if (state.phone && $("v-tel").value.trim() !== state.phone) { state.phone = null; $("visits").disabled = true; vHelp("", ""); updateNav(); }
+  });
+  $("visitKeys").addEventListener("change", function (e) {
+    state.visit = e.target.value; state.time = null; updateSummary(); updateNav();
+  });
+
+  /* ---------- Krok 2: kalendár a časy ---------- */
+  function renderCal() {
+    var y = state.viewY, m = state.viewM, t = today0(), max = new Date(t); max.setDate(t.getDate() + U.DAYS_AHEAD);
+    $("calMonth").textContent = MONTHS[m] + " " + y;
+    $("calPrev").disabled = (y === t.getFullYear() && m === t.getMonth());
+    $("calNext").disabled = new Date(y, m + 1, 1) > max;
+    var data = state.monthData[y + "-" + pad(m + 1)];
+    var html = ["Po", "Ut", "St", "Št", "Pi", "So", "Ne"].map(function (d) { return '<span class="cal__dow">' + d + "</span>"; }).join("");
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7;
+    for (var i = 0; i < lead; i++) html += "<span></span>";
+    for (var dn = 1, days = new Date(y, m + 1, 0).getDate(); dn <= days; dn++) {
+      var d = new Date(y, m, dn), s = ymd(d), open = isOpenDay(d), cls = "cal__day", label = dn + ". " + MONTHS_GEN[m];
+      var states = open && data ? daySlots().map(function (tt) { return slotState(s, tt, data); }) : null;
+      if (states && states.every(function (x) { return x === "off"; })) open = false;
+      if (s === ymd(t)) cls += " is-today";
+      if (open) { var full = states && states.every(function (x) { return x !== "free"; }); cls += full ? " is-full" : " is-open"; label += full ? ", obsadené" : ", voľné termíny"; }
+      if (state.date === s) cls += " is-sel";
+      html += open ? '<button type="button" class="' + cls + '" data-date="' + s + '" aria-label="' + label + '"' + (state.date === s ? ' aria-pressed="true"' : "") + ">" + dn + "</button>"
+                   : '<span class="' + cls + '" aria-hidden="true">' + dn + "</span>";
+    }
+    $("calGrid").innerHTML = html;
+  }
+  function changeMonth(delta) {
+    var m = state.viewM + delta, y = state.viewY;
+    if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    state.viewY = y; state.viewM = m; renderCal();
+    loadMonth(y, m).then(renderCal).catch(loadError);
+  }
+  $("calPrev").addEventListener("click", function () { changeMonth(-1); });
+  $("calNext").addEventListener("click", function () { changeMonth(1); });
+  $("calGrid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-date]"); if (!b) return;
+    state.date = b.getAttribute("data-date"); state.time = null;
+    renderCal(); renderSlots(); updateSummary(); updateNav();
+  });
+  function renderSlots() {
+    if (!state.date) return;
+    $("slotsDay").textContent = prettyDate(state.date).replace(/^./, function (c) { return c.toUpperCase(); });
+    var data = state.monthData[state.date.slice(0, 7)];
+    if (!data) { $("slotsWrap").innerHTML = '<p class="empty"><span class="spinner keep-motion" aria-hidden="true"></span> Načítavame voľné termíny…</p>'; return; }
+    var free = 0, html = daySlots().map(function (t) {
+      var st = slotState(state.date, t, data), sel = state.time === t; if (st === "free") free++;
+      return '<button type="button" class="slot is-' + st + (sel ? " is-sel" : "") + '" data-time="' + t + '"' + (st !== "free" ? ' aria-disabled="true"' : "") + (sel ? ' aria-pressed="true"' : "") +
+        ' aria-label="' + t + (st === "free" ? ", voľné" : st === "busy" ? ", obsadené" : ", nedá sa objednať") + '">' + t + "</button>";
+    }).join("");
+    $("slotsCount").textContent = free === 1 ? "1 voľný" : (free >= 2 && free <= 4 ? free + " voľné" : free + " voľných");
+    $("slotsWrap").innerHTML = '<div class="slots">' + html + "</div>" + (free ? "" : '<p class="empty">Tento deň je obsadený. Vyberte iný deň alebo zavolajte.</p>');
+  }
+  $("slotsWrap").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-time]"); if (!b || !b.classList.contains("is-free")) return;
+    state.time = b.getAttribute("data-time"); renderSlots(); updateSummary(); updateNav();
+  });
+  function loadError(e) {
+    if (String(e && e.message).indexOf("NOT_CONFIGURED") > -1) { notConfigured(); $("slotsWrap").innerHTML = ""; return; }
+    $("slotsWrap").innerHTML = '<p class="empty">Termíny sa nepodarilo načítať. Obnovte stránku alebo zavolajte na <a class="link" href="tel:+421911564593">0911 564 593</a>.</p>';
+  }
+
+  /* ---------- Súhrn a kroky ---------- */
+  function updateSummary() {
+    var v = visit();
+    $("sumVisit").textContent = v ? v.name : "nevybraný";
+    $("sumDate").textContent = state.date ? prettyDate(state.date) : "nevybraný";
+    $("sumTime").textContent = state.time || "--:--";
+  }
+  function updateNav() {
+    $("next1").disabled = !(state.phone && state.visit);
+    $("hint1").textContent = !state.phone ? "Najprv overte telefónne číslo." : (!state.visit ? "Vyberte, s čím prichádzate." : "");
+    $("next2").disabled = !(state.date && state.time);
+    $("hint2").textContent = state.time ? "" : (state.date ? "Vyberte voľný čas." : "Vyberte deň a voľný čas.");
+  }
+  function goStep(n) {
+    state.step = n;
+    ["pane1", "pane2", "pane3", "paneDone"].forEach(function (id, i) { $(id).hidden = n === "done" ? id !== "paneDone" : i + 1 !== n; });
+    $("steps").hidden = n === "done";
+    document.querySelectorAll(".step").forEach(function (el) {
+      var k = +el.getAttribute("data-step");
+      el.classList.toggle("is-now", k === n); el.classList.toggle("is-done", n === "done" || k < n);
+      if (k === n) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
+    });
+    var top = $("booker").getBoundingClientRect().top + window.scrollY - 96;
+    if (window.scrollY > top) window.scrollTo({ top: top });
+  }
+  $("next1").addEventListener("click", function () {
+    alertBox(""); var v = visit();
+    $("pane2sub").textContent = v.name + ": " + v.from + " až " + v.to + ", jeden termín " + v.step + " minút.";
+    state.date = null; state.time = null; updateSummary(); updateNav();
+    $("slotsDay").textContent = "Vyberte deň"; $("slotsCount").textContent = ""; $("slotsWrap").innerHTML = '<p class="empty">V kalendári vyberte deň s voľným termínom.</p>';
+    goStep(2); renderCal(); loadMonth(state.viewY, state.viewM).then(renderCal).catch(loadError);
+  });
+  $("next2").addEventListener("click", function () { $("f-tel").value = state.phone; goStep(3); $("f-meno").focus({ preventScroll: true }); });
+  document.querySelectorAll("[data-back]").forEach(function (b) { b.addEventListener("click", function () { goStep(+b.getAttribute("data-back")); }); });
+
+  /* ---------- Krok 3: odoslanie ---------- */
+  function fHelp(kind, text) { var h = $("f-help"); h.className = "form-help" + (kind ? " is-" + kind : ""); h.innerHTML = text; }
+  ["f-meno", "f-email"].forEach(function (id) { $(id).addEventListener("input", function () { $(id).removeAttribute("aria-invalid"); }); });
+  function overlay(on, title) { $("overlay").hidden = !on; if (title) $("ovTitle").textContent = title; }
+  var last = null;
+  $("submitBtn").addEventListener("click", function () {
+    if ($("f-hp").value) return;
+    var name = $("f-meno").value.trim(), mail = $("f-email").value.trim(), bad = null, msg = "";
+    if (!(name.length >= 3 && /\s/.test(name))) { bad = "f-meno"; msg = "Zadajte meno aj priezvisko."; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { bad = "f-email"; msg = "E-mail nie je v správnom tvare, napríklad jan@email.sk."; }
+    else if (!$("f-gdpr").checked) { bad = "f-gdpr"; msg = "Na objednanie potrebujeme váš súhlas so spracovaním údajov."; }
+    if (bad) { if (bad !== "f-gdpr") $(bad).setAttribute("aria-invalid", "true"); $(bad).focus(); fHelp("err", msg); return; }
+    fHelp("", "");
+    var v = visit(), payload = { p_slot: state.date + " " + state.time, p_visit: v.id, p_full_name: name, p_phone: state.phone, p_email: mail, p_note: $("f-note").value.trim() || null, p_gdpr: true };
+    $("submitBtn").disabled = true; overlay(true, "Objednávame termín " + state.time);
+    rpc("book_appointment", payload).then(function () {
+      last = { date: state.date, time: state.time, visit: v, email: mail };
+      var md = state.monthData[state.date.slice(0, 7)]; if (md) md.booked[payload.p_slot] = 1;
+      overlay(false);
+      $("doneBox").innerHTML = "<div><dt>Typ</dt><dd>" + esc(v.name) + "</dd></div><div><dt>Deň</dt><dd>" + esc(prettyDate(last.date)) + "</dd></div><div><dt>Čas</dt><dd class=\"mono\">" + last.time + " (" + v.step + " min)</dd></div>";
+      $("doneMail").textContent = mail; $("doneStamp").textContent = "potvrdené";
+      $("gcalBtn").href = gcalUrl(last);
+      goStep("done"); $("paneDone").focus({ preventScroll: true });
+    }).catch(function (err) {
+      overlay(false);
+      var m = String(err && err.message || "");
+      if (m.indexOf("SLOT_TAKEN") > -1 || m.indexOf("SLOT_INVALID") > -1) {
+        delete state.monthData[state.date.slice(0, 7)]; state.time = null; updateSummary(); updateNav(); goStep(2);
+        alertBox(m.indexOf("SLOT_TAKEN") > -1 ? "Tento čas si medzičasom objednal niekto iný. Vyberte si, prosím, iný." : "Tento čas sa už nedá objednať. Vyberte si, prosím, iný.");
+        loadMonth(parseYmd(state.date).getFullYear(), parseYmd(state.date).getMonth()).then(function () { renderCal(); renderSlots(); }).catch(loadError);
+      } else if (m.indexOf("NOT_PATIENT") > -1) {
+        goStep(1); state.phone = null; $("visits").disabled = true; updateNav();
+        alertBox("Telefónne číslo sme v evidencii nenašli. Zavolajte, prosím, na 0911 564 593.");
+      } else if (m.indexOf("NOT_CONFIGURED") > -1) { notConfigured(); }
+      else fHelp("err", "Objednanie sa nepodarilo. Skúste to znova alebo zavolajte na <a class=\"link\" href=\"tel:+421911564593\">0911 564 593</a>.");
+    }).then(function () { $("submitBtn").disabled = false; });
+  });
+
+  /* ---------- Kalendár (čas v SR) ---------- */
+  var PLACE = "Poliklinika Adus, 1. poschodie, Mnoheľova 2, 058 01 Poprad";
+  var INFO = "Urologická ambulancia MUDr. Ján Vasiľ.\nAk nemôžete prísť, zavolajte: 0911 564 593";
+  function calTimes(b) { var p = b.date.replace(/-/g, ""), m = toMin(b.time), e = m + b.visit.step; return { start: p + "T" + pad(Math.floor(m / 60)) + pad(m % 60) + "00", end: p + "T" + pad(Math.floor(e / 60)) + pad(e % 60) + "00" }; }
+  function gcalUrl(b) {
+    var t = calTimes(b);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Urológia: " + b.visit.name) + "&dates=" + t.start + "/" + t.end + "&ctz=Europe/Bratislava&location=" + encodeURIComponent(PLACE) + "&details=" + encodeURIComponent(INFO);
+  }
+  $("icsBtn").addEventListener("click", function () {
+    if (!last) return;
+    var t = calTimes(last), n = new Date(), stamp = n.getUTCFullYear() + pad(n.getUTCMonth() + 1) + pad(n.getUTCDate()) + "T" + pad(n.getUTCHours()) + pad(n.getUTCMinutes()) + "00Z";
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Urologia Vasil//Objednanie//SK",
+      "BEGIN:VTIMEZONE", "TZID:Europe/Bratislava", "BEGIN:STANDARD", "DTSTART:19701025T030000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "TZOFFSETFROM:+0200", "TZOFFSETTO:+0100", "TZNAME:CET", "END:STANDARD",
+      "BEGIN:DAYLIGHT", "DTSTART:19700329T020000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0200", "TZNAME:CEST", "END:DAYLIGHT", "END:VTIMEZONE",
+      "BEGIN:VEVENT", "UID:" + Date.now() + "@urologpoprad.sk", "DTSTAMP:" + stamp, "DTSTART;TZID=Europe/Bratislava:" + t.start, "DTEND;TZID=Europe/Bratislava:" + t.end,
+      "SUMMARY:Urológia: " + last.visit.name, "LOCATION:" + PLACE.replace(/,/g, "\\,"), "DESCRIPTION:" + INFO.replace(/,/g, "\\,").replace(/\n/g, "\\n"),
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Zajtra máte termín na urológii", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    a.download = "termin-urologia.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- Štart ---------- */
+  var t = today0(), first = null;
+  for (var i = 0; i <= U.DAYS_AHEAD; i++) { var dd = new Date(t); dd.setDate(t.getDate() + i); if (isOpenDay(dd)) { first = dd; break; } }
+  first = first || t; state.viewY = first.getFullYear(); state.viewM = first.getMonth();
+  updateSummary(); updateNav();
+  if (!U.SUPABASE_URL || !U.SUPABASE_KEY) notConfigured();
+})();
+</script>
+</body>
+</html>
