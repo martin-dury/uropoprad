@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261206j">
+<link rel="stylesheet" href="site.css?v=20261206l">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -287,43 +287,75 @@
       <h2 id="h-pristroje">Vyšetríme vás priamo v ambulancii</h2>
       <p class="lead">Štyri prístroje, bez posielania na iné pracovisko.</p>
     </div>
-    <div class="devices" data-switch>
-      <div class="tabs" role="tablist" aria-label="Prístroje">
-        <button type="button" class="tab" role="tab" id="t-usg" aria-controls="p-usg" aria-selected="true">Ultrazvuk</button>
-        <button type="button" class="tab" role="tab" id="t-cys" aria-controls="p-cys" aria-selected="false" tabindex="-1">Cystoskopia</button>
-        <button type="button" class="tab" role="tab" id="t-uro" aria-controls="p-uro" aria-selected="false" tabindex="-1">Urodynamika</button>
-        <button type="button" class="tab" role="tab" id="t-bio" aria-controls="p-bio" aria-selected="false" tabindex="-1">Biopsia prostaty</button>
-      </div>
-      <div>
-        <section class="panel label" role="tabpanel" id="p-usg" aria-labelledby="t-usg">
-          <div class="label__head"><b>Ultrazvuk</b><span>GE Versana Balance</span></div>
-          <dl>
-            <div><dt>Ukáže</dt><dd>Obličky, močový mechúr, prostatu a semenníky.</dd></div>
-            <div><dt>Priebeh</dt><dd>Bez bolesti, obraz vidí lekár hneď počas vyšetrenia.</dd></div>
-          </dl>
-        </section>
-        <section class="panel label" role="tabpanel" id="p-cys" aria-labelledby="t-cys">
-          <div class="label__head"><b>Flexibilná cystoskopia</b><span>Olympus</span></div>
-          <dl>
-            <div><dt>Ukáže</dt><dd>Močovú rúru a vnútro mechúra, ohybným tenkým nástrojom.</dd></div>
-            <div><dt>Kedy</dt><dd>Napríklad pri krvi v moči alebo opakovaných zápaloch.</dd></div>
-          </dl>
-        </section>
-        <section class="panel label" role="tabpanel" id="p-uro" aria-labelledby="t-uro">
-          <div class="label__head"><b>Urodynamika</b><span>urodynamický prístroj</span></div>
-          <dl>
-            <div><dt>Zmeria</dt><dd>Ako sa mechúr plní, vyprázdňuje a ako drží moč.</dd></div>
-            <div><dt>Kedy</dt><dd>Pri inkontinencii a ťažkostiach s močením.</dd></div>
-          </dl>
-        </section>
-        <section class="panel label" role="tabpanel" id="p-bio" aria-labelledby="t-bio">
-          <div class="label__head"><b>Biopsia prostaty</b><span>bioptická pištoľ</span></div>
-          <dl>
-            <div><dt>Čo to je</dt><dd>Odber drobných vzoriek z prostaty na histologické vyšetrenie.</dd></div>
-            <div><dt>Kedy</dt><dd>Pri podozrení na nádor, napríklad pri zvýšenom PSA.</dd></div>
-          </dl>
-        </section>
-      </div>
+    <div class="devx" data-devx>
+      <article class="dev is-open">
+        <button type="button" class="dev__tab" id="dt-usg" aria-controls="d-usg" aria-expanded="true"><span class="dev__no">01</span><span class="dev__name">Ultrazvuk</span><span class="dev__plus" aria-hidden="true"></span></button>
+        <div class="dev__body" id="d-usg" role="region" aria-labelledby="dt-usg">
+          <div class="dev__inner">
+            <div class="dev__media">
+              <div class="dev__title"><h3>Ultrazvuk</h3><span>GE Versana Balance</span></div>
+              <figure class="dev__fig"><img src="images/pristroj-ultrazvuk.png" alt="Ultrazvukový prístroj GE Versana Balance s monitorom a ovládacím panelom" width="358" height="900" loading="lazy"></figure>
+            </div>
+            <div class="dev__info">
+              <p class="dev__lead"><b>Ukáže</b>Obličky, močový mechúr, prostatu a semenníky.</p>
+              <div class="dev__block"><h4>Parametre</h4><ul><li>Farebný doppler ukáže aj prekrvenie tkanív</li><li>Sondy na brucho aj na malé orgány</li><li>Bez žiarenia, dá sa opakovať kedykoľvek</li></ul></div>
+              <div class="dev__block"><h4>Indikácie</h4><ul><li>Bolesť v boku, podozrenie na obličkové kamene</li><li>Ťažkosti s močením, zväčšená prostata</li><li>Zdurenie alebo bolesť semenníkov</li></ul></div>
+              <div class="dev__block"><h4>Priebeh</h4><ol><li>Lekár natrie kožu gélom a prechádza po nej sondou</li><li>Obraz vidí hneď na obrazovke, nebolí to</li><li>Na mechúr a prostatu príďte s plným mechúrom, trvá 10 až 15 minút</li></ol></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="dev">
+        <button type="button" class="dev__tab" id="dt-cys" aria-controls="d-cys" aria-expanded="false"><span class="dev__no">02</span><span class="dev__name">Cystoskop</span><span class="dev__plus" aria-hidden="true"></span></button>
+        <div class="dev__body" id="d-cys" role="region" aria-labelledby="dt-cys">
+          <div class="dev__inner">
+            <div class="dev__media">
+              <div class="dev__title"><h3>Flexibilná cystoskopia</h3><span>Olympus</span></div>
+              <figure class="dev__fig"><img src="images/pristroj-cystoskop.svg" alt="Ohybný cystoskop a obrazovka s pohľadom do močového mechúra" width="400" height="400" loading="lazy"></figure>
+            </div>
+            <div class="dev__info">
+              <p class="dev__lead"><b>Ukáže</b>Močovú rúru a vnútro mechúra, ohybným tenkým nástrojom.</p>
+              <div class="dev__block"><h4>Parametre</h4><ul><li>Koniec sa ohne až o 210° nahor a 120° nadol</li><li>Hrúbka 5,5 mm</li><li>Obraz vo farbe na obrazovke, vidíte ho aj vy</li></ul></div>
+              <div class="dev__block"><h4>Indikácie</h4><ul><li>Krv v moči</li><li>Opakované zápaly močových ciest</li><li>Kontrola po liečbe nádoru mechúra</li></ul></div>
+              <div class="dev__block"><h4>Priebeh</h4><ol><li>Do močovej rúry sa vpraví znecitlivujúci gél</li><li>Lekár zavedie tenký ohybný nástroj a sleduje obrazovku</li><li>Trvá 5 až 10 minút, domov idete hneď</li></ol></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="dev">
+        <button type="button" class="dev__tab" id="dt-uro" aria-controls="d-uro" aria-expanded="false"><span class="dev__no">03</span><span class="dev__name">Uroflowmeter</span><span class="dev__plus" aria-hidden="true"></span></button>
+        <div class="dev__body" id="d-uro" role="region" aria-labelledby="dt-uro">
+          <div class="dev__inner">
+            <div class="dev__media">
+              <div class="dev__title"><h3>Uroflowmetria</h3><span>meranie prietoku moču</span></div>
+              <figure class="dev__fig"><img src="images/pristroj-uroflow.svg" alt="Uroflowmeter s lievikom, nádobou a displejom s krivkou prietoku" width="400" height="400" loading="lazy"></figure>
+            </div>
+            <div class="dev__info">
+              <p class="dev__lead"><b>Zmeria</b>Ako rýchlo a akým prúdom močíte.</p>
+              <div class="dev__block"><h4>Parametre</h4><ul><li>Najvyšší a priemerný prietok v ml/s</li><li>Objem moču a dĺžku močenia</li><li>Spoľahlivé pri objeme nad 150 ml</li></ul></div>
+              <div class="dev__block"><h4>Indikácie</h4><ul><li>Slabý alebo prerušovaný prúd moču</li><li>Pocit, že sa mechúr nevyprázdni celý</li><li>Zväčšená prostata, kontrola po liečbe</li></ul></div>
+              <div class="dev__block"><h4>Priebeh</h4><ol><li>Príďte s plným, nie preplneným mechúrom</li><li>Vymočíte sa v súkromí do špeciálnej misy</li><li>Potom ultrazvukom skontrolujeme zvyšný moč</li></ol></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="dev">
+        <button type="button" class="dev__tab" id="dt-bio" aria-controls="d-bio" aria-expanded="false"><span class="dev__no">04</span><span class="dev__name">Biopsia</span><span class="dev__plus" aria-hidden="true"></span></button>
+        <div class="dev__body" id="d-bio" role="region" aria-labelledby="dt-bio">
+          <div class="dev__inner">
+            <div class="dev__media">
+              <div class="dev__title"><h3>Biopsia prostaty</h3><span>bioptická pištoľ</span></div>
+              <figure class="dev__fig"><img src="images/pristroj-biopsia.svg" alt="Bioptická pištoľ s ihlou a detailom hrotu" width="400" height="400" loading="lazy"></figure>
+            </div>
+            <div class="dev__info">
+              <p class="dev__lead"><b>Čo to je</b>Odber drobných vzoriek z prostaty na histologické vyšetrenie.</p>
+              <div class="dev__block"><h4>Parametre</h4><ul><li>Ihla hrubá približne 1,2 mm (18 G)</li><li>Vzorku odoberie pružinou za zlomok sekundy</li><li>Ihlu presne navádza ultrazvuk</li></ul></div>
+              <div class="dev__block"><h4>Indikácie</h4><ul><li>Zvýšené PSA</li><li>Nález pri vyšetrení prstom alebo na magnetickej rezonancii</li><li>Sledovanie už známeho nádoru prostaty</li></ul></div>
+              <div class="dev__block"><h4>Priebeh</h4><ol><li>Antibiotikum vopred a miestne znecitlivenie</li><li>Lekár odoberie zvyčajne 10 až 12 vzoriek</li><li>Trvá asi 15 až 20 minút, výsledok vám oznámi lekár</li></ol></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -560,29 +592,41 @@
     if (!FAKE) setInterval(render, 60000);
   })();
 
-  // Prepínač prístrojov (bez skriptu sú viditeľné všetky)
+  // Prístroje: panel sa otvorí, keď nad neho prejde kurzor (alebo po ťuknutí / klávesnici)
   (function () {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-    function select(t, focus) {
-      tabs.forEach(function (x) {
-        var on = x === t;
-        x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
-        $(x.getAttribute("aria-controls")).hidden = !on;
+    var root = document.querySelector("[data-devx]");
+    if (!root) return;
+    var devs = Array.prototype.slice.call(root.querySelectorAll(".dev"));
+    var hover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var timer = null;
+    function open(d) {
+      if (d.classList.contains("is-open")) return;
+      devs.forEach(function (x) {
+        var on = x === d;
+        x.classList.toggle("is-open", on);
+        x.querySelector(".dev__tab").setAttribute("aria-expanded", on ? "true" : "false");
       });
-      if (focus) t.focus();
     }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(t); });
-      t.addEventListener("keydown", function (e) {
+    devs.forEach(function (d, i) {
+      var tab = d.querySelector(".dev__tab");
+      d.addEventListener("pointerenter", function () {
+        if (!hover.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () { open(d); }, 90);
+      });
+      d.addEventListener("pointerleave", function () { clearTimeout(timer); });
+      tab.addEventListener("click", function () {
+        open(d);
+        if (hover.matches) return;
+        setTimeout(function () { if (tab.getBoundingClientRect().top < 60) tab.scrollIntoView({ block: "start", behavior: "smooth" }); }, 560);
+      });
+      tab.addEventListener("keydown", function (e) {
         var n = null;
-        if (e.key === "ArrowDown" || e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
-        if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (e.key === "Home") n = tabs[0];
-        if (e.key === "End") n = tabs[tabs.length - 1];
-        if (n) { e.preventDefault(); select(n, true); }
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") n = devs[(i + 1) % devs.length];
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = devs[(i - 1 + devs.length) % devs.length];
+        if (n) { e.preventDefault(); open(n); n.querySelector(".dev__tab").focus(); }
       });
     });
-    if (tabs.length) select(tabs[0]);
   })();
 
   // Lekár a sestra: prepínanie kariet šípkami, klávesmi aj potiahnutím prstom
