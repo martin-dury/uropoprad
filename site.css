@@ -335,7 +335,7 @@ html:not(.js) .dev :is(.dev__title, .dev__fig, .dev__lead, .dev__block) { opacit
 html:not(.js) .person + .person { margin-top: var(--space-3xl); }
 html:not(.js) .team__arrow, html:not(.js) .team__pager { display: none; }
 .person__role { margin: 0; order: -1; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.02em; }
-.person .head h2 { padding-top: var(--space-md); }
+.person .head h2 { padding-top: 0; border-top: 0; }
 .person__text .career { margin-top: var(--space-xl); }
 
 .team__arrow { position: relative; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--color-ink); background: var(--color-paper-hi); color: var(--color-ink); cursor: pointer; }
@@ -431,7 +431,7 @@ select.input { appearance: none; padding-right: var(--space-2xl); background-ima
 .footer .container { display: grid; gap: var(--space-2xl); }
 .footer__top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); align-items: end; }
 .footer__close { font: var(--display-weight) var(--text-display-s)/1.02 var(--font-display); letter-spacing: var(--tracking-display); max-width: 22ch; overflow-wrap: break-word; min-width: 0; }
-.footer__close span { display: block; color: color-mix(in oklab, var(--color-paper) 62%, var(--color-ink)); }
+.footer__close span { display: block; margin-top: 0.2em; color: color-mix(in oklab, var(--color-paper) 62%, var(--color-ink)); }
 .footer__act { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-end; }
 .footer .btn { --fill: var(--color-accent); --fill-ink: var(--color-accent-ink); background: transparent; color: var(--color-paper); border-color: var(--color-paper); }
 .footer__legal { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-columns); padding-top: var(--space-xl); border-top: 1px solid color-mix(in oklab, var(--color-paper) 18%, transparent); font-size: var(--text-sm); color: color-mix(in oklab, var(--color-paper) 78%, var(--color-ink)); }
@@ -584,4 +584,8 @@ select.input { appearance: none; padding-right: var(--space-2xl); background-ima
   .crop { --l: 6px; --o: 8px; }
   .callbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xs); position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-paper-hi); border-top: 1px solid var(--color-ink); }
   .callbar .btn { min-height: 48px; padding: 0 var(--space-sm); }
+  /* Dve tlačidlá vedľa seba (hero a pätka) */
+  .hero__actions, .footer__act { flex-wrap: nowrap; }
+  .hero__actions .btn, .footer__act .btn { flex: 1 1 0; min-width: 0; padding-inline: var(--space-sm); white-space: nowrap; }
+  .footer__close span { margin-top: 0.4em; }
 }
