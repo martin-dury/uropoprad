@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208a">
+<link rel="stylesheet" href="site.css?v=20261208b">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -183,34 +183,41 @@
   </div>
 </section>
 
-<section class="section band" id="objednanie" aria-labelledby="h-objednanie">
-  <div class="container rows-wrap">
-    <div class="head">
-      <h2 id="h-objednanie">Ako sa k nám objednať</h2>
-      <p class="lead">Termíny po 15 minútach.</p>
+<section class="section section--order band" id="objednanie" aria-labelledby="h-objednanie">
+  <div class="container">
+    <div class="order__top">
+      <div class="head"><h2 id="h-objednanie">Ako sa k nám objednať</h2></div>
+      <span class="order__chip">Termíny po 15 minútach</span>
     </div>
-    <ul class="rows">
-      <li>
-        <h3>Online</h3>
-        <p>Pre pacientov ambulancie. Preventívka a kontrola <span class="mono">08:00</span> až <span class="mono">12:00</span>, výsledky <span class="mono">12:00</span> až <span class="mono">13:00</span>.</p>
-        <a class="btn" href="objednanie.html">Vybrať termín</a>
-      </li>
-      <li>
-        <h3>Telefonicky</h3>
-        <p>Zavolajte alebo pošlite SMS sestričke.</p>
-        <a class="btn" href="tel:+421911564593">0911 564 593</a>
-      </li>
-      <li>
-        <h3>Noví pacienti</h3>
-        <p>Z kapacitných dôvodov prijímame nových pacientov len po konzultácii s lekárom.</p>
-        <a class="btn" href="mailto:vasil@urologpoprad.sk">Napísať e-mail</a>
-      </li>
-      <li>
-        <h3>eRecept</h3>
-        <p>Lieky, ktoré užívate dlhodobo, vám predpíšeme na požiadanie.</p>
-        <a class="btn" href="#napiste">Požiadať</a>
-      </li>
-    </ul>
+    <div class="order">
+      <article class="order__main">
+        <svg class="order__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 14h3v3H8z" fill="currentColor"/></svg>
+        <h3>Objednajte sa online</h3>
+        <p>Pre pacientov ambulancie. Vyberte si voľný termín a potvrdenie vám príde e-mailom.</p>
+        <dl class="order__times">
+          <dt>Preventívka a kontrola</dt><dd class="mono">08:00 – 12:00</dd>
+          <dt>Výsledky</dt><dd class="mono">12:00 – 13:00</dd>
+        </dl>
+        <a class="btn btn--primary" href="objednanie.html">Vybrať termín</a>
+      </article>
+      <ul class="order__list">
+        <li>
+          <svg class="order__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div><h3>Telefonicky</h3><p>Zavolajte alebo pošlite SMS sestričke.</p></div>
+          <a class="btn" href="tel:+421911564593">0911 564 593</a>
+        </li>
+        <li>
+          <svg class="order__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 6v6M16 9h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><h3>Noví pacienti</h3><p>Z kapacitných dôvodov prijímame nových pacientov len po konzultácii s lekárom.</p></div>
+          <a class="btn" href="mailto:vasil@urologpoprad.sk">Napísať e-mail</a>
+        </li>
+        <li>
+          <svg class="order__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><h3>eRecept</h3><p>Lieky, ktoré užívate dlhodobo, vám predpíšeme na požiadanie.</p></div>
+          <a class="btn" href="#napiste">Požiadať</a>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 

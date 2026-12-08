@@ -187,14 +187,26 @@ h1, h2, h3 { font-optical-sizing: auto; }
 .photo-band [data-slot] { aspect-ratio: 2 / 1; min-height: 360px; }
 .photo-band { padding-top: var(--space-2xl); }
 
-/* Booking routes as rows */
-.rows-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.rows-wrap .head { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); }
-.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-ink); }
-.rows li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: var(--space-lg); align-items: baseline; padding-block: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
-.rows h3 { font-size: var(--text-title); }
-.rows p { color: var(--color-ink-2); }
-.rows .btn { min-height: 44px; }
+/* Ako sa k nám objednať: veľká karta online + tri riadky */
+.section--order { padding-block: min(var(--section-gap), var(--space-3xl)); }
+.order__top { display: flex; justify-content: space-between; align-items: end; gap: var(--space-xl); margin-bottom: var(--space-xl); }
+.order__chip { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-ink); background: var(--color-paper-hi); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; }
+.order__chip::before { content: ""; width: 8px; height: 8px; background: var(--color-accent); }
+.order { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-md); }
+.order__ico { width: 28px; height: 28px; flex: none; color: var(--color-accent); }
+.order__main { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-block); }
+.order__main h3 { font-size: var(--text-2xl); }
+.order__main p { margin: 0; color: color-mix(in oklab, var(--color-paper) 78%, var(--color-ink)); flex: 1; }
+.order__times { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2xs) var(--space-md); margin: 0; padding: var(--space-md) 0; border-block: 1px solid color-mix(in oklab, var(--color-paper) 20%, transparent); font-size: var(--text-sm); }
+.order__times dt { color: color-mix(in oklab, var(--color-paper) 70%, var(--color-ink)); }
+.order__times dd { margin: 0; }
+.order__main .btn { align-self: start; }
+.order__list { display: grid; grid-template-rows: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; border: 1px solid var(--color-ink); background: var(--color-paper-hi); }
+.order__list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--color-rule); }
+.order__list li:first-child { border-top: 0; }
+.order__list h3 { font-size: var(--text-lg); }
+.order__list p { margin: var(--space-3xs) 0 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.order__list .btn { min-height: 44px; }
 .mono { font-variant-numeric: tabular-nums; font-weight: 500; }
 
 /* Prístroje: harmonika, panel sa otvorí pod kurzorom */
@@ -541,12 +553,11 @@ select.input { appearance: none; padding-right: var(--space-2xl); background-ima
   .menu-btn { display: inline-flex; align-items: center; }
 }
 @media (max-width: 60rem) {
-  .hero .container, .split, .split--even, .rows-wrap, .contact, .footer__top, .footer__legal { grid-template-columns: minmax(0, 1fr); }
+  .hero .container, .split, .split--even, .order, .contact, .footer__top, .footer__legal { grid-template-columns: minmax(0, 1fr); }
   .hero .container { min-height: 0; gap: var(--space-2xl); padding-block: var(--space-xl) var(--space-2xl); }
   .split, .contact { gap: var(--space-xl); }
-  .rows-wrap .head, .contact > div:first-child { position: static; }
-  .rows li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-lg); }
-  .rows li .btn, .rows li > a { justify-self: start; margin-top: var(--space-xs); }
+  .contact > div:first-child { position: static; }
+  .order__top { flex-direction: column; align-items: start; gap: var(--space-md); }
   .map { height: 360px; }
   .footer__act, .footer__links { justify-content: flex-start; }
   .photo-band .container > [data-slot], .photo-band [data-slot] { aspect-ratio: 4 / 3; min-height: 0; }
@@ -564,6 +575,9 @@ select.input { appearance: none; padding-right: var(--space-2xl); background-ima
   .actions .btn { flex: 1 1 100%; }
   .actions__hint { order: -1; width: 100%; text-align: center; }
   .row-2 { grid-template-columns: minmax(0, 1fr); }
+  .order__main { padding: var(--space-lg); }
+  .order__list li { grid-template-columns: auto minmax(0, 1fr); padding: var(--space-md); }
+  .order__list .btn { grid-column: 2; justify-self: start; }
   .facts div, .career li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
   .form { padding: var(--space-lg); }
   .crop { --l: 6px; --o: 8px; }
