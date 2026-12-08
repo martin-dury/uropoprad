@@ -148,19 +148,61 @@ details.more[open] summary { margin-bottom: var(--space-md); }
   .abar .container { padding-block: var(--space-sm); }
   .abar .brand { flex-basis: 100%; }
 }
+/* ---------- Mobil: práca jednou rukou, čo najviac miesta pre obsah ---------- */
 @media (max-width: 40rem) {
-  .panel-a { padding: var(--space-lg); }
+  /* Lišta: meno a Odhlásiť v jednom riadku, záložky pod tým na celú šírku */
+  .abar .container { gap: var(--space-sm); padding-block: var(--space-sm); }
+  .abar .brand { flex-basis: auto; }
+  .abar .brand span { font-size: var(--text-xs); }
+  .who { order: 2; }
+  .who #whoEmail { display: none; }
+  .atabs { order: 3; width: 100%; }
+  .atabs a { flex: 1 1 0; justify-content: center; min-height: 44px; padding: 0 var(--space-2xs); text-align: center; font-size: var(--text-sm); line-height: 1.15; }
+
+  /* Nadpis stránky bez dlhého popisu, panely bez hrubého okraja */
+  .amain { padding-block: var(--space-lg) var(--space-2xl); }
+  .ahead { margin-bottom: var(--space-md); }
+  .ahead h1 { font-size: var(--text-3xl); }
+  .ahead p { display: none; }
+  .panel-a { padding: var(--space-md); box-shadow: none; }
+  .panel-a h2, .panel-a .daybar__title { font-size: var(--text-xl); }
+  .login { margin-top: var(--space-md); }
   .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
-  .times > li { grid-template-columns: 56px minmax(0, 1fr); }
-  .times > li > .btns { grid-column: 2; }
+  .btns > .btn { flex: 1 1 auto; }
+  .input { font-size: 16px; } /* iPhone inak pri ťuknutí do poľa priblíži stránku */
+
+  /* Rezervácie: Späť, dátum, Ďalej v jednom riadku */
+  .daybar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "prev date next" "today tog tog"; gap: var(--space-xs); margin-bottom: var(--space-md); }
+  .daybar #prevDay { grid-area: prev; }
+  .daybar #nextDay { grid-area: next; }
+  .daybar #todayBtn { grid-area: today; }
+  .daybar #dayPick { grid-area: date; width: 100%; min-width: 0; }
+  .daybar label.tog { grid-area: tog; margin-left: 0; justify-self: end; }
+  .daybar #printBtn { display: none; }
+  .times > li { grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-sm); }
+  .times > li > .btns { grid-column: 1 / -1; }
+  .times > li > .btns .btn { flex: 1 1 100%; }
+  .times > li.is-free, .times > li.is-block { grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; }
+  .times > li.is-free > .btns, .times > li.is-block > div:last-child { grid-column: auto; }
+  .times > li.is-free > .btns .btn { flex: none; }
+  .times li.is-free .who-b, .times li.is-block .who-b { padding-top: 0; }
+  .times .who-b .tag { margin: var(--space-3xs) var(--space-3xs) 0 0; }
+  .times .who-b b { display: block; }
+  .times .addform { grid-column: 1 / -1; padding: var(--space-sm); }
+  .times__sep { flex-wrap: wrap; }
+
+  /* Pacienti: Odstrániť iba pri otvorenom pacientovi, aby sa nedalo omylom ťuknúť */
   .alist > li { grid-template-columns: minmax(0, 1fr); }
   .alist > li.prow { grid-template-columns: minmax(0, 1fr) auto; }
-  .pbtn__more { display: none; }
-  .rlist li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
-  .atabs { width: 100%; overflow-x: auto; }
-  .atabs a { flex: 1 0 auto; justify-content: center; padding: 0 var(--space-sm); white-space: nowrap; font-size: var(--text-sm); }
-  .who { width: 100%; justify-content: space-between; }
-  .daybar label.tog { margin-left: 0; }
+  .prow:not(.is-open) > [data-del] { display: none; }
+  .prow.is-open { padding-left: var(--space-sm); padding-right: var(--space-xs); }
+  .pbtn { min-height: 44px; }
+  .pbtn__more { font-size: 0; gap: 0; } /* iba šípka */
+  .rlist li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); }
+
+  /* Dovolenka: zoznam blokácií s tlačidlom pod textom */
+  .alist > li > .btn { justify-self: start; }
+  .chips .chip { min-height: 40px; }
 }
 
 @media print {
