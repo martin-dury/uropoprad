@@ -366,6 +366,9 @@ html:not(.js) .team__arrow, html:not(.js) .team__pager { display: none; }
   .team__pager .num, .person__role { display: none; }
   .person { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-content: start; align-items: start; }
   .person__text { display: contents; }
+  /* výška podľa aktívnej karty (inak by kratšia karta sestry mala pod sebou prázdne miesto) */
+  .team__slides { position: relative; }
+  .js .person:not(.is-active) { position: absolute; inset: 0 0 auto 0; }
   .person .head { order: 1; }
   .person .portrait { order: 2; justify-self: center; width: min(calc(100% - 128px), 18rem); }
   .person__text > :not(.head) { order: 3; margin-top: 0; }
