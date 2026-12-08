@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208e">
+<link rel="stylesheet" href="site.css?v=20261208f">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -34,7 +34,7 @@
       <a href="#lekar">Lekár</a>
       <a href="#pristroje">Prístroje</a>
       <a href="#napiste">eRecept</a>
-      <a class="btn" href="objednanie.html">Objednať sa</a>
+      <a class="btn btn--primary" href="objednanie.html">Objednať sa</a>
     </nav>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
   </div>
@@ -45,7 +45,7 @@
       <a href="#lekar">Lekár</a>
       <a href="#pristroje">Prístroje</a>
       <a href="#napiste">eRecept a otázky</a>
-      <a href="objednanie.html">Objednať sa online</a>
+      <a href="objednanie.html">Objednať sa</a>
     </nav>
   </div>
 </header>
@@ -709,8 +709,14 @@
       from.classList.remove("is-active"); from.inert = true;
       to.classList.add("is-active"); to.inert = false;
       pager.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
-      cur = i;
+      cur = i; place();
     }
+    // Na mobile sú šípky po stranách portrétu: výška stredu portrétu aktívnej karty
+    function place() {
+      var p = cards[cur].querySelector(".portrait");
+      team.style.setProperty("--arrow-y", (p.getBoundingClientRect().top - team.getBoundingClientRect().top + p.offsetHeight / 2) + "px");
+    }
+    place(); window.addEventListener("resize", place); window.addEventListener("load", place);
     cards.forEach(function (c, k) { c.inert = k !== cur; });
     team.querySelector("[data-team-prev]").addEventListener("click", function () { go(cur - 1, -1); });
     team.querySelector("[data-team-next]").addEventListener("click", function () { go(cur + 1, 1); });

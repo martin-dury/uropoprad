@@ -358,16 +358,20 @@ html:not(.js) .team__arrow, html:not(.js) .team__pager { display: none; }
   .portrait__glare { display: none; }
   .person { transition: none !important; }
 }
+/* Mobil: prepínač hore, potom meno a veta, portrét so šípkami po stranách, nakoniec prax */
 @media (max-width: 60rem) {
-  .team { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "pager prev next" "slides slides slides"; gap: var(--space-xl) var(--space-sm); }
-  .team__pager { justify-content: flex-start; }
-  .team__pager button { padding: 0 var(--space-sm); }
+  .team { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-areas: "pager" "slides"; gap: var(--space-xl) 0; }
+  .team__pager { justify-content: stretch; }
+  .team__pager button { flex: 1; justify-content: center; }
+  .team__pager .num, .person__role { display: none; }
   .person { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-content: start; align-items: start; }
-  .person .portrait { order: -1; width: min(78%, 18rem); }
-  .team__arrow { width: 48px; height: 48px; }
-}
-@media (max-width: 26rem) {
-  .team__pager button { padding: 0 var(--space-xs); }
+  .person__text { display: contents; }
+  .person .head { order: 1; }
+  .person .portrait { order: 2; justify-self: center; width: min(calc(100% - 128px), 18rem); }
+  .person__text > :not(.head) { order: 3; margin-top: 0; }
+  .team__arrow { position: absolute; top: var(--arrow-y, 50%); width: 48px; height: 48px; margin-top: -24px; }
+  .team__arrow--prev { left: 0; }
+  .team__arrow--next { right: 0; }
 }
 
 .fill { padding: 0 0.25em; border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); color: var(--color-muted); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
