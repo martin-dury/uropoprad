@@ -584,8 +584,12 @@ select.input { appearance: none; padding-right: var(--space-2xl); background-ima
   .crop { --l: 6px; --o: 8px; }
   .callbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xs); position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky); padding: var(--space-xs) var(--space-md) calc(var(--space-xs) + env(safe-area-inset-bottom)); background: var(--color-paper-hi); border-top: 1px solid var(--color-ink); }
   .callbar .btn { min-height: 48px; padding: 0 var(--space-sm); }
+  .callbar { transition: translate 0.35s var(--ease-out), visibility 0s; }
+  .callbar.is-hidden { translate: 0 100%; visibility: hidden; transition: translate 0.35s var(--ease-out), visibility 0s 0.35s; }
   /* Dve tlačidlá vedľa seba (hero a pätka) */
   .hero__actions, .footer__act { flex-wrap: nowrap; }
+  .hero__actions { justify-self: stretch; width: 100%; }
+  .hero .container { row-gap: calc(var(--space-lg) + var(--space-xs)); } /* rovnaká medzera pod tlačidlami ako nad nimi */
   .hero__actions .btn, .footer__act .btn { flex: 1 1 0; min-width: 0; padding-inline: var(--space-sm); white-space: nowrap; }
   .footer__close span { margin-top: 0.4em; }
 }

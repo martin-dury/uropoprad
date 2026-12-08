@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208h">
+<link rel="stylesheet" href="site.css?v=20261208k">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -524,6 +524,17 @@
   function setMenu(o) { mm.hidden = !o; mb.setAttribute("aria-expanded", o ? "true" : "false"); mb.textContent = o ? "Zavrieť" : "Menu"; }
   mb.addEventListener("click", function () { setMenu(mm.hidden); });
   mm.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+
+  // Spodná lišta na mobile: ukáže sa až keď tlačidlá v hlavnej sekcii zmiznú z obrazovky
+  (function () {
+    var bar = document.querySelector(".callbar"), act = document.querySelector(".hero__actions");
+    if (!bar || !act || !window.IntersectionObserver) return;
+    bar.classList.add("is-hidden");
+    new IntersectionObserver(function (en) {
+      var gone = !en[0].isIntersecting && en[0].boundingClientRect.bottom < window.innerHeight;
+      bar.classList.toggle("is-hidden", !gone);
+    }).observe(act);
+  })();
 
   // Štátne sviatky SR (rovnaký zoznam ako v admin.js): pevné dátumy, Veľký piatok a Veľkonočný pondelok
   function easter(y) {
