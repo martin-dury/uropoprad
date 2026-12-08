@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261208c">
+<link rel="stylesheet" href="site.css?v=20261208e">
 <script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
 </head>
@@ -67,8 +67,8 @@
 
     <div class="organiser" aria-label="Denný program ambulancie">
       <div class="sched">
-        <div class="sched__week" aria-hidden="true">
-          <span data-dow="1">Po</span><span data-dow="2">Ut</span><span data-dow="3">St</span><span data-dow="4">Št</span><span data-dow="5">Pi</span>
+        <div class="sched__week" role="group" aria-label="Vyberte deň">
+          <button type="button" data-dow="1">Po<small></small></button><button type="button" data-dow="2">Ut<small></small></button><button type="button" data-dow="3">St<small></small></button><button type="button" data-dow="4">Št<small></small></button><button type="button" data-dow="5">Pi<small></small></button>
         </div>
         <div class="sched__head"><b id="dayTitle">Bežný deň</b><span class="chip" id="dayNow"><i></i><span>07:00 až 14:30</span></span></div>
         <ol class="tl" id="dayList">
@@ -187,7 +187,7 @@
   <div class="container">
     <div class="order__top">
       <div class="head"><h2 id="h-objednanie">Ako sa k nám objednať</h2></div>
-      <span class="order__chip">Termíny po 15 minútach</span>
+      <span class="chip order__chip" id="orderNow"><i></i><span>Ordinujeme 07:00 až 14:30</span></span>
     </div>
     <div class="order">
       <article class="order__card order__card--main">
@@ -548,36 +548,75 @@
     var status = $("status"), chip = $("dayNow"), items = Array.prototype.slice.call($("dayList").children);
     var starts = items.map(function (li) { return toMin(li.getAttribute("data-from")); });
     var ends = items.map(function (li) { return toMin(li.getAttribute("data-to")); });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".sched__week [data-dow]"));
+    var orderNow = $("orderNow");
+    var sel = null; // vybraný deň (Date), null = dnes / najbližší pracovný deň
     function left(n) { var h = Math.floor(n / 60), mm = n % 60; return "ešte " + (h ? h + " h" : "") + (h && mm ? " " : "") + (mm ? mm + " min" : ""); }
+    function day0(x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()); }
     function render() {
       var now = FAKE ? new Date(decodeURIComponent(FAKE[1])) : new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
-      var open = openOn(now), hol = holiday(now);
+      var open = openOn(now), hol = holiday(now), today = day0(now);
       function nextOpen() {
         var n = 1, x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
         while (!openOn(x) && n < 14) { n++; x.setDate(x.getDate() + 1); }
         return (n === 1 ? "zajtra" : KDY[x.getDay()] + " " + x.getDate() + ". " + MON[x.getMonth()]) + " od " + (openOn(x) || ["07:00"])[0];
       }
       function setChip(text, on) { chip.lastChild.textContent = text; chip.classList.toggle("is-open", !!on); }
-      document.querySelectorAll(".sched__week [data-dow]").forEach(function (s) { s.classList.toggle("is-today", !!open && +s.getAttribute("data-dow") === d); });
-      $("dayTitle").textContent = DOWS[d].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + now.getDate() + ". " + MON[now.getMonth()];
+
+      // Týždeň v hlavičke: pondelok až piatok tohto týždňa, cez víkend nasledujúceho
+      var mon = new Date(today); mon.setDate(today.getDate() - ((d + 6) % 7) + (d === 0 || d === 6 ? 7 : 0));
+      var days = tabs.map(function (b, i) { var x = new Date(mon); x.setDate(mon.getDate() + i); return x; });
+      if (!sel || sel < days[0] || sel > days[4]) sel = (d >= 1 && d <= 5) ? today : days[0];
+      var isToday = sel.getTime() === today.getTime();
+      tabs.forEach(function (b, i) {
+        var x = days[i], on = x.getTime() === sel.getTime();
+        b.querySelector("small").textContent = x.getDate() + ".";
+        b.classList.toggle("is-sel", on); b.classList.toggle("is-today", x.getTime() === today.getTime());
+        b.classList.toggle("is-off", !openOn(x));
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", DOWS[x.getDay()] + " " + x.getDate() + ". " + MON[x.getMonth()] + (holiday(x) ? ", " + holiday(x) : ""));
+      });
+      $("dayTitle").textContent = DOWS[sel.getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + sel.getDate() + ". " + MON[sel.getMonth()];
       items.forEach(function (li) { li.classList.remove("is-past", "is-now"); li.style.setProperty("--p", 0); var e = li.querySelector("em"); if (e) e.remove(); });
+      var selOpen = openOn(sel), selHol = holiday(sel);
+      $("dayList").classList.toggle("is-off", !selOpen);
+
+      // Stav v hlavičke webu vždy podľa dneška
       status.classList.remove("is-closed");
       if (!open) {
         status.classList.add("is-closed");
         status.innerHTML = "<span><b>Dnes neordinujeme" + (hol ? " (" + hol + ")" : "") + ".</b> Ordinujeme " + nextOpen() + ".</span>";
-        setChip("Dnes neordinujeme");
+        setNow(hol ? hol + ", neordinujeme" : "Dnes neordinujeme");
+      }
+
+      // Iný než dnešný deň: iba program bez živého priebehu
+      if (!isToday) {
+        if (!selOpen) setChip(selHol ? selHol + ", neordinujeme" : "Neordinujeme");
+        else if (sel < today) { items.forEach(function (li) { li.classList.add("is-past"); li.style.setProperty("--p", 1); }); setChip("Ordinovali sme " + selOpen[0] + " až " + selOpen[1]); }
+        else setChip("Ordinujeme " + selOpen[0] + " až " + selOpen[1]);
+        if (open) render.today(now, m, open, nextOpen, setNow, false);
         return;
       }
+      if (!open) { setChip(hol ? hol + ", neordinujeme" : "Dnes neordinujeme"); return; }
+      render.today(now, m, open, nextOpen, function (t, o) { setChip(t, o); setNow(t, o); }, true);
+    }
+    // Stav dneška aj v sekcii objednania
+    function setNow(text, on) { if (!orderNow) return; orderNow.lastChild.textContent = text; orderNow.classList.toggle("is-open", !!on); }
+    // Živý priebeh dneška: zvýrazní časovú os (iba ak je vybraný dnešok) a nastaví stav v hlavičke
+    render.today = function (now, m, open, nextOpen, setChip, mark) {
       var cur = -1;
       for (var i = 0; i < items.length; i++) {
-        if (m >= ends[i]) { items[i].classList.add("is-past"); items[i].style.setProperty("--p", 1); }
+        if (m >= ends[i]) { if (mark) { items[i].classList.add("is-past"); items[i].style.setProperty("--p", 1); } }
         else if (m >= starts[i]) cur = i;
       }
       if (cur > -1) {
-        var li = items[cur], em = document.createElement("em");
-        li.classList.add("is-now");
-        li.style.setProperty("--p", ((m - starts[cur]) / (ends[cur] - starts[cur])).toFixed(3));
-        em.textContent = left(ends[cur] - m); li.querySelector("small").appendChild(em);
+        var li = items[cur];
+        if (mark) {
+          var em = document.createElement("em");
+          li.classList.add("is-now");
+          li.style.setProperty("--p", ((m - starts[cur]) / (ends[cur] - starts[cur])).toFixed(3));
+          em.textContent = left(ends[cur] - m); li.querySelector("small").appendChild(em);
+        }
         if (/prestávk/i.test(li.textContent)) {
           status.classList.add("is-closed");
           status.textContent = "Obedňajšia prestávka, opäť od " + li.getAttribute("data-to");
@@ -588,7 +627,15 @@
       } else {
         status.classList.add("is-closed"); status.textContent = "Na dnes sme skončili, " + nextOpen(); setChip("Na dnes sme skončili");
       }
-    }
+    };
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var now = FAKE ? new Date(decodeURIComponent(FAKE[1])) : new Date(), t = day0(now), dd = now.getDay();
+        var mon = new Date(t); mon.setDate(t.getDate() - ((dd + 6) % 7) + (dd === 0 || dd === 6 ? 7 : 0));
+        sel = new Date(mon); sel.setDate(mon.getDate() + i);
+        render();
+      });
+    });
     render();
     if (!FAKE) setInterval(render, 60000);
   })();
