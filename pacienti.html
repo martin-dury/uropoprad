@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Geist:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261206f">
-<link rel="stylesheet" href="admin.css?v=20261206f">
+<link rel="stylesheet" href="site.css?v=20261206g">
+<link rel="stylesheet" href="admin.css?v=20261208a">
 <script src="config.js"></script>
 </head>
 <body class="admin">
@@ -114,10 +114,47 @@
     if (!all.length) { $("list").innerHTML = '<div class="empty">Zoznam je prázdny. Pridajte prvého pacienta vpravo.</div>'; return; }
     if (!rows.length) { $("list").innerHTML = '<div class="empty">Nikto nezodpovedá hľadaniu.</div>'; return; }
     $("list").innerHTML = '<ul class="alist">' + rows.map(function (p) {
-      return '<li><div><b>' + esc(p.full_name) + '</b><div class="sub"><span class="phone">' + esc(p.phone) + "</span>" +
-        (p.note ? ", " + esc(p.note) : "") + ", pridaný " + esc(p.created) + "</div></div>" +
-        '<button type="button" class="btn btn--sm btn--danger" data-del="' + esc(p.id) + '" aria-label="Odstrániť ' + esc(p.full_name) + ' zo zoznamu">Odstrániť</button></li>';
+      var on = p.id === openId;
+      return '<li class="prow' + (on ? " is-open" : "") + '"><button type="button" class="pbtn" data-open="' + esc(p.id) + '" aria-expanded="' + on + '" aria-controls="pd-' + esc(p.id) + '">' +
+        '<span><b>' + esc(p.full_name) + '</b><span class="sub"><span class="phone">' + esc(p.phone) + "</span>" +
+        (p.note ? ", " + esc(p.note) : "") + ", pridaný " + esc(p.created) + "</span></span>" +
+        '<span class="pbtn__more">Rezervácie<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></button>' +
+        '<button type="button" class="btn btn--sm btn--danger" data-del="' + esc(p.id) + '" aria-label="Odstrániť ' + esc(p.full_name) + ' zo zoznamu">Odstrániť</button>' +
+        (on ? '<div class="pdet" id="pd-' + esc(p.id) + '">' + detailHtml(p.id) + "</div>" : "") + "</li>";
     }).join("") + "</ul>";
+  }
+
+  // Rezervácie pacienta: budúce a za posledných 12 mesiacov
+  var openId = null, details = {};
+  var DOW = ["", "Po", "Ut", "St", "Št", "Pi", "So", "Ne"];
+  function apptList(items, empty) {
+    if (!items.length) return '<p class="pdet__empty">' + empty + "</p>";
+    return '<ul class="rlist">' + items.map(function (a) {
+      return '<li' + (a.cancelled ? ' class="is-cancelled"' : "") + '><time>' + DOW[a.dow] + " " + esc(a.date) + " · " + esc(a.time) + "</time>" +
+        "<span>" + esc(a.reason) + (a.note ? '<small>' + esc(a.note) + "</small>" : "") + "</span>" +
+        '<span class="rtags">' + (a.cancelled ? '<span class="rtag rtag--x">zrušená</span>' : "") +
+        (a.source === "telefon" ? '<span class="rtag">telefonicky</span>' : '<span class="rtag">web</span>') + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function detailHtml(id) {
+    var d = details[id];
+    if (!d) return '<p class="pdet__empty"><span class="spinner spinner--sm" aria-hidden="true"></span>Načítavam rezervácie…</p>';
+    if (d.error) return '<p class="pdet__empty">Rezervácie sa nepodarilo načítať. Skúste to znova.</p>';
+    return '<div class="pdet__head"><h3>Budúce</h3><span class="count">' + d.upcoming.length + "</span></div>" +
+      apptList(d.upcoming, "Žiadna budúca rezervácia.") +
+      '<div class="pdet__head"><h3>Posledných 12 mesiacov</h3><span class="count">' + d.past.length + "</span></div>" +
+      apptList(d.past, "Za posledných 12 mesiacov žiadna rezervácia.") +
+      '<p class="form-help">Rezervácie staršie ako 12 mesiacov sa automaticky mažú.</p>';
+  }
+  function toggle(id) {
+    openId = openId === id ? null : id;
+    render();
+    if (!openId) return;
+    delete details[id]; render();
+    A.rpc("admin_patient_appointments", { p_id: id })
+      .then(function (d) { details[id] = { upcoming: (d && d.upcoming) || [], past: (d && d.past) || [] }; })
+      .catch(function (err) { details[id] = { error: true }; A.handleErr(err, "listMsg"); })
+      .then(function () { if (openId === id) render(); });
   }
 
   function load() {
@@ -128,6 +165,8 @@
   $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
 
   $("list").addEventListener("click", function (e) {
+    var o = e.target.closest("[data-open]");
+    if (o) { toggle(o.getAttribute("data-open")); var f = document.querySelector('[data-open="' + o.getAttribute("data-open") + '"]'); if (f) f.focus(); return; }
     var b = e.target.closest("[data-del]"); if (!b) return;
     A.confirmTwice(b, "Naozaj odstrániť?", function () {
       A.busy(b, "");
@@ -187,6 +226,6 @@
   A.start(load);
 })();
 </script>
-<script src="tlacidla.js?v=20261206f" defer></script>
+<script src="tlacidla.js?v=20261206g" defer></script>
 </body>
 </html>
